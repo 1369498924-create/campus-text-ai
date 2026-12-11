@@ -1,0 +1,70 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: campus-text-ai
+  web:
+    resources:
+      # 外置 web 目录优先，改页面刷新即生效；打包部署时自动回退到 jar 内 static
+      static-locations: file:./web/,classpath:/static/
+      cache:
+        period: 0
+  datasource:
+    url: jdbc:mysql://localhost:3306/campus_nlp?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false
+    username: ${DB_USER:campus}
+    password: ${DB_PASSWORD:campus123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  jackson:
+    default-property-inclusion: non_null
+
+# ============ 项目自定义配置 ============
+app:
+  # Python 本地推理微服务（仅本机回环，不触公网）
+  infer:
+    base-url: http://127.0.0.1:8001
+    connect-timeout-ms: 3000
+    read-timeout-ms: 60000
+  # 本机 llama.cpp server（Qwen2.5，全本地部署）
+  llm:
+    base-url: http://127.0.0.1:11434
+    model: qwen2.5-7b-instruct
+    max-tokens: 256
+    temperature: 0.3
+  # Lucene 索引目录
+  lucene:
+    index-dir: ./data/index
+    bm25-k1: 1.2
+    bm25-b: 0.75
+    top-k: 50
+  # RAG 参数
+  rag:
+    recall-k: 50
+    rerank-k: 20
+    final-k: 5
+    rrf-k: 60
+    min-score-to-answer: 0.35
+
+logging:
+  level:
+    com.campus.textai: debug
+    org.hibernate.SQL: warn

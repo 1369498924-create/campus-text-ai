@@ -1,0 +1,27 @@
+target/
+*.class
+*.log
+logs/
+.idea/
+*.iml
+.mvn/
+mvnw
+mvnw.cmd
+
+# 模型权重不入库
+data/index/
+data/raw/
+*.onnx
+*.gguf
+*.safetensors
+*.bin
+*.pth
+*.pt
+
+# 本地配置与凭据
+.env
+*.local.yml
+application-local.yml
+
+# 备份文件
+*.bak
