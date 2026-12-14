@@ -61,6 +61,16 @@ public class 全局异常处理 {
         return 统一响应.fail(503, e.getMessage());
     }
 
+    /**
+     * 静态资源不存在（最典型的就是浏览器自动请求 /favicon.ico）
+     * <p>这不是接口故障，不该按 500 打印整段堆栈，只给 404 并记一行 debug
+     */
+    @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException.class)
+    public 统一响应<Void> handleNoResource(org.springframework.web.servlet.resource.NoResourceFoundException e) {
+        log.debug("静态资源不存在：{}", e.getResourcePath());
+        return 统一响应.fail(404, "资源不存在：" + e.getResourcePath());
+    }
+
     @ExceptionHandler(Exception.class)
     public 统一响应<Void> handleException(Exception e) {
         log.error("接口异常", e);
