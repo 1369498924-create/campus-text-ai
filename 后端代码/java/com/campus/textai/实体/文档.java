@@ -13,38 +13,42 @@ import java.time.LocalDateTime;
  * 语料文档实体：一条原始文本（校园通知 / 新闻 / 评论 / FAQ）
  */
 @Entity
-@Table(name = "document")
+@Table(name = "文档")
 public class 文档 {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "编号")
     private Long id;
 
     /** 标题 */
-    @Column(length = 200)
+    @Column(name = "标题", length = 200)
     private String title;
 
     /** 原文正文 */
-    @Column(columnDefinition = "LONGTEXT")
+    @Column(name = "正文", columnDefinition = "LONGTEXT")
     private String content;
 
     /** 分词后的文本（空格分隔，用于建索引与 BM25 检索） */
-    @Column(columnDefinition = "LONGTEXT")
+    @Column(name = "分词内容", columnDefinition = "LONGTEXT")
     private String segContent;
 
     /** 主题分类标签 */
-    @Column(length = 50)
+    @Column(name = "分类", length = 50)
     private String category;
 
     /** 来源：通知公告 / 校园新闻 / 评论 / FAQ */
-    @Column(length = 50)
+    @Column(name = "来源", length = 50)
     private String source;
 
     /** 逻辑删除标记 */
+    @Column(name = "已删除")
     private Boolean deleted = false;
 
+    @Column(name = "创建时间")
     private LocalDateTime createdAt;
 
+    @Column(name = "更新时间")
     private LocalDateTime updatedAt;
 
     public Long getId() {

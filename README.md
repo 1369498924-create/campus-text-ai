@@ -64,13 +64,13 @@ campus-text-ai/
 
 ```powershell
 # 建库（字符集必须 utf8mb4）
-mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS campus_nlp DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS 校园文本分析库 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
 
 # 导入表结构（19 张表）
-mysql -u root -p campus_nlp -e "source scripts/数据库建表.sql"
+mysql -u root -p 校园文本分析库 -e "source scripts/数据库建表.sql"
 
 # 创建业务账号（不要用 root 跑业务）
-mysql -u root -p -e "CREATE USER IF NOT EXISTS 'campus'@'localhost' IDENTIFIED BY '<你的密码>'; GRANT ALL PRIVILEGES ON campus_nlp.* TO 'campus'@'localhost'; FLUSH PRIVILEGES;"
+mysql -u root -p -e "CREATE USER IF NOT EXISTS 'campus'@'localhost' IDENTIFIED BY '<你的密码>'; GRANT ALL PRIVILEGES ON 校园文本分析库.* TO 'campus'@'localhost'; FLUSH PRIVILEGES;"
 ```
 
 > `mysql` 命令行对含中文的路径支持不佳，若报 `Failed to open file`，先把 sql 复制到 `D:\` 等纯英文路径再 `source`。
@@ -165,7 +165,7 @@ python scripts\生成校园语料.py 500
 仓库内已带一份示例语料 `data/备份_旧语料_20261203.sql`（约 470 KB，`document` 表结构与数据）：
 
 ```powershell
-mysql -u root -p campus_nlp -e "source data/备份_旧语料_20261203.sql"
+mysql -u root -p 校园文本分析库 -e "source data/备份_旧语料_20261203.sql"
 ```
 
 导入后索引与数据库可能不一致，调用一次全量重建：
@@ -257,7 +257,7 @@ curl -X POST http://127.0.0.1:8080/api/问答/提问 -H "Content-Type: applicati
 ## 八、安全与合规声明
 
 - **不包含任何真实密钥**：仓库内无 API Key、无 Token、无证书私钥。`.gitignore` 已排除 `.env`、`*.local.yml`、`application-local.yml`、`*.key`、`*.pem`。
-- **数据库口令**：`application.yml` 中的 `campus` 账号为本机开发默认值，仅授予 `campus_nlp` 库权限；部署到其他环境请用环境变量 `DB_USER` / `DB_PASSWORD` 覆盖，勿沿用默认值。
+- **数据库口令**：`application.yml` 中的 `campus` 账号为本机开发默认值，仅授予 `校园文本分析库` 库权限；部署到其他环境请用环境变量 `DB_USER` / `DB_PASSWORD` 覆盖，勿沿用默认值。
 - **不包含个人数据**：`data/` 下语料由 `scripts/生成校园语料.py` 模板生成，`备份_旧语料_20261203.sql` 同为模拟语料，均不含真实姓名、学号、联系方式等可识别信息。
 - **模型权重不入库**：`*.gguf`、`*.onnx`、`*.bin`、`*.pth`、`data/raw/`、`data/index/`、`target/`、`logs/` 均已忽略。
 - 日志中不含请求正文全文与凭据；`logs/` 不入库。
