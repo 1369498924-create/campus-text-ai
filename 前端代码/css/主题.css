@@ -572,7 +572,8 @@ tbody tr:last-child td { border-bottom: 0; }
 }
 .corpus-table .doc-title { font-weight: 600; color: var(--正文); }
 .corpus-table .doc-sub { margin-top: 4px; font-size: 12px; color: #93a09a; }
-.corpus-table .doc-seg { font-size: 12px; color: #93a09a; }
+.corpus-table .doc-seg { font-size: 12px; color: #5f6f68; }
+.corpus-table .doc-seg-num { margin-top: 4px; font-size: 12px; color: #a3aeaa; }
 .corpus-table .t-cat { white-space: nowrap; font-size: 12px; }
 .corpus-table .op-cell { white-space: nowrap; }
 .corpus-table .op-cell .op-link { margin-right: 10px; font-size: 12.5px; }

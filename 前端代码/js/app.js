@@ -114,13 +114,18 @@ async function loadCorpus(p) {
       tb.innerHTML = '<tr><td colspan="6" class="mini" style="padding:24px;text-align:center;">暂无数据，请先导入</td></tr>';
     } else {
       tb.innerHTML = items.map((d) => {
-        const seg = (d.segContent || "").slice(0, 70);
+        const 全部词 = (d.segContent || "").trim().split(/\s+/).filter(Boolean);
+        const 预览 = 全部词.slice(0, 9).join(" · ");
+        const 去重数 = new Set(全部词).size;
         return `<tr class="row-click" data-id="${esc(d.id)}" title="点击查看全文">
           <td>${esc(d.id)}</td>
           <td><div class="doc-title" title="${esc(d.title)}">${esc(d.title)}</div><div class="doc-sub">${esc((d.content || "").slice(0, 60))}</div></td>
           <td><span class="t-cat">${esc(d.category)}</span></td>
           <td class="mini">${esc(d.source)}</td>
-          <td class="doc-seg" title="${esc(d.segContent || "")}">${esc(seg)}…</td>
+          <td>
+            <div class="doc-seg" title="${esc(d.segContent || "")}">${esc(预览)}</div>
+            <div class="doc-seg-num">共 ${全部词.length} 词 · 去重 ${去重数}</div>
+          </td>
           <td class="op-cell mini">
             <span class="op-link" data-act="view">看全文</span>
             <span class="op-link" data-act="edit" style="color:#4f46e5;">编辑</span>
