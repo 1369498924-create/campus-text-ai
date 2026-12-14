@@ -179,9 +179,10 @@
 
     <div class="card">
       <label class="f">待分词文本</label>
-      <textarea id="segText">重庆财经学院教务处通知：请各学院于12月15日前将推荐名单报送学生工作处，逾期不再受理。</textarea>
+      <textarea id="segText" placeholder="粘贴一段校园文本，比如教务通知、新闻或评论；不知道怎么下手就点右边「填入示例」"></textarea>
       <div class="mt" style="display:flex;gap:10px;align-items:center;">
         <button class="btn" id="btnSeg">开始分词</button>
+        <button class="btn ghost" data-demo="segText">填入示例</button>
         <span class="mini" id="segMsg"></span>
       </div>
     </div>
@@ -209,9 +210,10 @@
 
     <div class="card">
       <label class="f">待分析文本</label>
-      <textarea id="kwText">重庆财经学院教务处发布通知：2026年度国家奖学金评审工作正式启动，各学院须于12月15日前完成初评并将材料报送至行政楼302办公室。评审材料包括成绩单、获奖证明、社会实践记录等，逾期报送的材料将不予受理。评审结果预计于12月底公示。</textarea>
+      <textarea id="kwText" placeholder="粘贴一段文本，系统会同时给出 TF-IDF 与 TextRank 两组关键词"></textarea>
       <div class="mt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
         <button class="btn" id="btnKw">提取关键词</button>
+        <button class="btn ghost" data-demo="kwText">填入示例</button>
         <span class="mini">返回数量</span>
         <select id="kwTopN" style="width:90px;"><option>8</option><option selected>10</option><option>15</option></select>
         <span class="mini" id="kwMsg"></span>
@@ -246,9 +248,10 @@
 
     <div class="card">
       <label class="f">待识别文本</label>
-      <textarea id="nerText">重庆财经学院教务处通知：请各学院于12月15日前报送国家奖学金评审材料，咨询电话13812345678，联系人张伟老师，地点在行政楼302办公室，评审金额为每生每年8000元。</textarea>
+      <textarea id="nerText" placeholder="粘贴含人名、机构、日期、金额等信息的文本，系统会按类型高亮出来"></textarea>
       <div class="mt" style="display:flex;gap:10px;align-items:center;">
         <button class="btn" id="btnNer">开始识别</button>
+        <button class="btn ghost" data-demo="nerText">填入示例</button>
         <span class="mini" id="nerMsg"></span>
       </div>
     </div>
@@ -286,9 +289,10 @@
 
     <div class="card">
       <label class="f">待分类文本</label>
-      <textarea id="clsText">关于开展2026年度国家奖学金评审工作的通知：请各学院于12月15日前报送评审材料，逾期不予受理，评审结果将在校内公示。</textarea>
+      <textarea id="clsText" placeholder="粘贴一段文本，模型会给出最可能的主题和置信度"></textarea>
       <div class="mt" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
         <button class="btn" id="btnCls">预测类别</button>
+        <button class="btn ghost" data-demo="clsText">填入示例</button>
         <button class="btn ghost" id="btnTrain">重新训练模型</button>
         <button class="btn ghost" id="btnEval">留出法评估</button>
         <span class="mini" id="clsMsg"></span>
@@ -327,9 +331,10 @@
 
     <div class="card">
       <label class="f">待分析文本</label>
-      <textarea id="sentText">食堂的饭菜太贵了，排队也非常慢，工作人员态度冷漠，实在太失望了。不过图书馆环境很整洁，学习氛围相当好，自习座位也很充足。</textarea>
+      <textarea id="sentText" placeholder="粘贴一段评价文字，比如对食堂、宿舍、课程的感受"></textarea>
       <div class="mt" style="display:flex;gap:10px;align-items:center;">
         <button class="btn" id="btnSent">开始分析</button>
+        <button class="btn ghost" data-demo="sentText">填入示例</button>
         <span class="mini" id="sentMsg"></span>
       </div>
     </div>
@@ -387,14 +392,15 @@
       <div class="form-row">
         <div style="flex:1;">
           <label class="f">检索词</label>
-          <input type="text" id="qText" value="奖学金申请材料" placeholder="输入关键词，例如：食堂 卫生">
+          <input type="text" id="qText" placeholder="输入关键词，例如：奖学金 材料">
         </div>
         <div style="width:110px;">
           <label class="f">返回条数</label>
           <select id="qTopK"><option>3</option><option selected>5</option><option>10</option><option>20</option></select>
         </div>
-        <div style="display:flex;align-items:flex-end;">
+        <div style="display:flex;align-items:flex-end;gap:8px;">
           <button class="btn" id="btnSearch">检索</button>
+          <button class="btn ghost" data-demo="qText">填示例</button>
         </div>
       </div>
       <span class="mini" id="qMsg"></span>
@@ -414,9 +420,10 @@
 
     <div class="card">
       <label class="f">原文</label>
-      <textarea id="sumText">重庆财经学院教务处发布通知：2026年度国家奖学金评审工作正式启动。各学院须于12月15日前完成初评并将材料报送至行政楼302办公室。评审材料包括成绩单、获奖证明、社会实践记录等。逾期报送的材料将不予受理。评审结果预计于12月底公示。如有疑问请咨询教务处张老师，电话13812345678。</textarea>
+      <textarea id="sumText" placeholder="粘贴一段较长的通知或新闻，抽取式会挑原句，生成式会改写压缩"></textarea>
       <div class="mt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
         <button class="btn" id="btnSumExtract">抽取式摘要</button>
+        <button class="btn ghost" data-demo="sumText">填入示例</button>
         <button class="btn ghost" id="btnSumGen">生成式摘要（慢）</button>
         <span class="mini">抽句数量</span>
         <select id="sumTopN" style="width:80px;"><option>2</option><option selected>3</option><option>4</option></select>
@@ -447,9 +454,10 @@
 
     <div class="card">
       <label class="f">你的问题</label>
-      <input type="text" id="qaText" value="国家奖学金的材料什么时候截止提交？" placeholder="例如：食堂几点开门？">
+      <input type="text" id="qaText" placeholder="用一句话提问，例如：奖学金材料什么时候截止？">
       <div class="mt" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
         <button class="btn" id="btnQa">提问</button>
+        <button class="btn ghost" data-demo="qaText">填示例</button>
         <span class="mini">召回条数</span>
         <select id="qaTopK" style="width:80px;"><option>3</option><option selected>5</option><option>10</option></select>
         <span class="mini" id="qaMsg"></span>
@@ -670,7 +678,7 @@
   </div>
 </div>
 
-<script src="/js/app.js?v=20261214b"></script>
+<script src="/js/app.js?v=20261214c"></script>
 <script>
   (function () {
     var d = new Date(), 星期 = "日一二三四五六"[d.getDay()];
