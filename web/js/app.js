@@ -76,7 +76,7 @@ window.addEventListener("hashchange", () => showPage(location.hash.slice(1) || "
 /* ---------------- 总览 ---------------- */
 async function loadOverview() {
   try {
-    const h = await api("/api/retrieval/health");
+    const h = await api("/api/检索/健康");
     const idx = h.data.luceneDocs ?? 0;
     $("#stDocs").textContent = h.data.dbDocuments ?? "--";
     $("#stIndex").textContent = h.data.luceneDocs ?? "--";
@@ -108,7 +108,7 @@ async function loadCorpus(p) {
   const tb = $("#tbCorpus");
   tb.innerHTML = '<tr><td colspan="5" class="mini" style="padding:24px;text-align:center;">加载中…</td></tr>';
   try {
-    const r = await api(`/api/corpus/list?page=${curPage}&size=${PAGE_SIZE}`);
+    const r = await api(`/api/语料/列表?page=${curPage}&size=${PAGE_SIZE}`);
     const items = r.data.items || [];
     if (!items.length) {
       tb.innerHTML = '<tr><td colspan="5" class="mini" style="padding:24px;text-align:center;">暂无数据，请先导入</td></tr>';
@@ -144,7 +144,7 @@ disableWhile("btnRebuildIndex", async () => {
   }
   setMsg(msg, "索引重建中…", "#f59e0b");
   try {
-    const r = await postJson("/api/retrieval/rebuild", {});
+    const r = await postJson("/api/检索/重建", {});
     const d = r.data;
     setMsg(msg, `索引已重建：库 ${d.dbDocuments} 条 / 索引 ${d.luceneDocs} 条，耗时 ${(d.costMs / 1000).toFixed(1)} 秒`,
       d.dbDocuments === d.luceneDocs ? "#10b981" : "#ef4444");
@@ -172,7 +172,7 @@ $("#tbCorpus").addEventListener("click", async (e) => {
   const tr = e.target.closest("tr[data-id]");
   if (!tr) return;
   try {
-    const r = await api(`/api/corpus/detail?id=${tr.dataset.id}`);
+    const r = await api(`/api/语料/详情?id=${tr.dataset.id}`);
     const d = r.data;
     $("#docTitle").textContent = d.title || "（无标题）";
     $("#docMeta").innerHTML =
@@ -209,7 +209,7 @@ async function runSuggest() {
   suggesting = true;
   setMsg(msg, "识别中：分类 + 来源 + 拟标题…", "#f59e0b");
   try {
-    const r = await postJson("/api/corpus/suggest", { content: text });
+    const r = await postJson("/api/语料/智能建议", { content: text });
     const d = r.data;
     const curTitle = $("#ipTitle").value.trim();
     // 标题：用户没动过、还是空的、或者还是上次的自动标题，才覆盖
@@ -264,7 +264,7 @@ $("#btnImport").addEventListener("click", async () => {
   const btn = $("#btnImport");
   btn.disabled = true;
   try {
-    const r = await postJson("/api/corpus/import", {
+    const r = await postJson("/api/语料/导入", {
       title,
       content,
       category: $("#ipCategory").value,
@@ -297,7 +297,7 @@ disableWhile("btnSeg", async () => {
   }
   setMsg(msg, "计算中…");
   try {
-    const r = await postJson("/api/corpus/segment", { text });
+    const r = await postJson("/api/语料/分词", { text });
     const d = r.data;
 
     $("#jiebaMeta").textContent = `共 ${d.jiebaCount} 个词 · 耗时 ${d.jiebaMs} ms`;
@@ -324,7 +324,7 @@ $("#btnKw").addEventListener("click", async () => {
   }
   setMsg(msg, "计算中…");
   try {
-    const r = await postJson("/api/keyword/extract", { text, topN: Number($("#kwTopN").value) });
+    const r = await postJson("/api/关键词/提取", { text, topN: Number($("#kwTopN").value) });
     const d = r.data;
 
     $("#kwTfidfMeta").textContent = `词总数 ${d.wordTotal} · 耗时 ${d.tfidfMs} ms`;
@@ -370,7 +370,7 @@ $("#btnNer").addEventListener("click", async () => {
   }
   setMsg(msg, "识别中…");
   try {
-    const r = await postJson("/api/ner/recognize", { text });
+    const r = await postJson("/api/实体/识别", { text });
     const d = r.data;
 
     $("#nerHighlight").innerHTML = buildHighlight(text, d.entities || []);
@@ -403,7 +403,7 @@ async function predictClass() {
   }
   setMsg(msg, "预测中…");
   try {
-    const r = await postJson("/api/classify/predict", { text, topN: 3 });
+    const r = await postJson("/api/分类/预测", { text, topN: 3 });
     const d = r.data;
 
     $("#clsLabel").textContent = d.label;
@@ -432,7 +432,7 @@ disableWhile("btnTrain", async () => {
   const msg = $("#clsMsg");
   setMsg(msg, "训练中…");
   try {
-    const r = await postJson("/api/classify/train", {});
+    const r = await postJson("/api/分类/训练", {});
     const d = r.data;
     setMsg(msg, `训练完成：${d.docTotal} 条语料 / ${d.vocabSize} 词 / ${d.categories} 类，耗时 ${d.trainMs} ms`, "#10b981");
   } catch (e) {
@@ -450,7 +450,7 @@ $("#btnSent").addEventListener("click", async () => {
   }
   setMsg(msg, "分析中…");
   try {
-    const r = await postJson("/api/sentiment/analyze", { text });
+    const r = await postJson("/api/情感/分析", { text });
     const d = r.data;
 
     const cls = d.polarity === "正向" ? "pos" : d.polarity === "负向" ? "neg" : "neu";
@@ -482,7 +482,7 @@ disableWhile("btnCluster", async () => {
   const msg = $("#clusMsg");
   setMsg(msg, "聚类中…");
   try {
-    const r = await postJson("/api/cluster/run", { k: Number($("#clusK").value), topN: 8 });
+    const r = await postJson("/api/聚类/运行", { k: Number($("#clusK").value), topN: 8 });
     const d = r.data;
 
     $("#clusBox").innerHTML = d.clusters.map((c) => {
@@ -514,7 +514,7 @@ $("#btnSearch").addEventListener("click", async () => {
   }
   setMsg(msg, "检索中…");
   try {
-    const r = await api(`/api/retrieval/search?q=${encodeURIComponent(q)}&topK=${topK}`);
+    const r = await api(`/api/检索/搜索?q=${encodeURIComponent(q)}&topK=${topK}`);
     const hits = r.data.hits || [];
     setMsg(msg, `命中 ${r.data.hitCount} 条 · 耗时 ${r.costMs} ms`);
     if (!hits.length) {
@@ -547,7 +547,7 @@ $("#btnSumExtract").addEventListener("click", async () => {
   }
   setMsg(msg, "抽取中…");
   try {
-    const r = await postJson("/api/summary/extract", { text, topN: Number($("#sumTopN").value) });
+    const r = await postJson("/api/摘要/提取", { text, topN: Number($("#sumTopN").value) });
     const d = r.data;
     $("#sumExtract").textContent = d.summary;
     $("#sumExtractMeta").textContent = `原 ${d.text.length} 字 → 摘要 ${d.summary.length} 字 · 压缩率 ${(d.compressRate * 100).toFixed(1)}% · 耗时 ${d.costMs} ms`;
@@ -566,7 +566,7 @@ disableWhile("btnSumGen", async () => {
   }
   setMsg(msg, "本地模型生成中，约需 2-4 秒…", "#f59e0b");
   try {
-    const r = await postJson("/api/summary/generate", { text, topN: 200 });
+    const r = await postJson("/api/摘要/生成", { text, topN: 200 });
     const d = r.data;
     $("#sumGen").textContent = d.summary;
     $("#sumGenMeta").textContent = `原 ${d.originLength} 字 → 摘要 ${d.summaryLength} 字 · 耗时 ${(d.costMs / 1000).toFixed(1)} 秒`;
@@ -586,7 +586,7 @@ disableWhile("btnQa", async () => {
   }
   setMsg(msg, "检索并生成中，约需 1-3 秒…", "#f59e0b");
   try {
-    const r = await postJson("/api/rag/ask", { text: question, topN: Number($("#qaTopK").value) });
+    const r = await postJson("/api/问答/提问", { text: question, topN: Number($("#qaTopK").value) });
     const d = r.data;
     $("#qaAnswer").textContent = d.answer;
     $("#qaSources").innerHTML = (d.sources || []).map((s) => `
@@ -611,7 +611,7 @@ disableWhile("btnReport", async () => {
   }
   setMsg(msg, "统计 + 情感抽样 + 模型撰写中，约需 4-8 秒…", "#f59e0b");
   try {
-    const r = await postJson("/api/report/generate", { text: topic });
+    const r = await postJson("/api/报告/生成", { text: topic });
     const d = r.data;
     $("#repStat").textContent = d.statistics;
     $("#repBody").textContent = d.report;
@@ -693,7 +693,7 @@ disableWhile("btnNoticeGen", async () => {
   }
   setMsg(msg, "本地模型写开头，大约 3 秒…", "#f59e0b");
   try {
-    const r = await postJson("/api/notice/generate", {
+    const r = await postJson("/api/创作/生成", {
       prompt,
       type: $("#ntType").value,
       tone: $("#ntTone").value,
@@ -775,7 +775,7 @@ $("#ntParas").addEventListener("click", async (e) => {
     ? (text ? `正在扩写第 ${no} 段，大约 3 秒…` : `正在生成第 ${no} 段，大约 3 秒…`)
     : `正在改写第 ${no} 段，大约 2 秒…`, "#f59e0b");
   try {
-    const r = await postJson(isExpand ? "/api/notice/expand" : "/api/notice/rewrite", {
+    const r = await postJson(isExpand ? "/api/创作/扩写" : "/api/创作/改写", {
       text,
       instruction,
       type: ctType,
@@ -866,7 +866,7 @@ disableWhile("btnNoticeSave", async () => {
   const source = srcMap[ctType] || "通知公告";
   setMsg(msg, "正在存入语料库…", "#f59e0b");
   try {
-    const r = await postJson("/api/corpus/import", {
+    const r = await postJson("/api/语料/导入", {
       title,
       content: body,
       category: ctCategory,
@@ -923,7 +923,7 @@ disableWhile("btnEval", async () => {
   const msg = $("#clsMsg");
   setMsg(msg, "评估中：分层留出 20% + 重新训练…", "#f59e0b");
   try {
-    const r = await postJson("/api/classify/evaluate", { testRatio: 0.2 });
+    const r = await postJson("/api/分类/评估", { testRatio: 0.2 });
     const d = r.data;
     const m = d.metrics || {};
     $("#evalCard").style.display = "block";
@@ -968,7 +968,7 @@ async function loadHistory() {
   const msg = $("#hisMsg");
   setMsg(msg, "加载中…");
   try {
-    const r = await api("/api/history/overview");
+    const r = await api("/api/历史/总览");
     const d = r.data || {};
     const counts = d.counts || {};
 

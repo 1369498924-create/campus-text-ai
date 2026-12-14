@@ -171,7 +171,7 @@ mysql -u root -p campus_nlp -e "source data/备份_旧语料_20261203.sql"
 导入后索引与数据库可能不一致，调用一次全量重建：
 
 ```powershell
-curl -X POST http://127.0.0.1:8080/api/retrieval/rebuild
+curl -X POST http://127.0.0.1:8080/api/检索/重建
 ```
 
 ### 索引说明
@@ -187,7 +187,7 @@ Lucene 索引在 `data/index/`，属于运行时产物，不入版本库；首�
 ### 1. 服务健康自检
 
 ```powershell
-curl http://127.0.0.1:8080/api/retrieval/health
+curl http://127.0.0.1:8080/api/检索/健康
 ```
 
 返回数据库状态、文档数与索引数，三者的文档数应一致。
@@ -200,28 +200,28 @@ curl http://127.0.0.1:8080/api/retrieval/health
 
 ```powershell
 # 分词（jieba / HanLP 双引擎对照）
-curl "http://127.0.0.1:8080/api/corpus/segment?text=关于2026年秋季学期国家助学金评审工作的通知"
+curl "http://127.0.0.1:8080/api/语料/分词?text=关于2026年秋季学期国家助学金评审工作的通知"
 
 # BM25 检索
-curl "http://127.0.0.1:8080/api/retrieval/search?q=助学金&topK=5"
+curl "http://127.0.0.1:8080/api/检索/搜索?q=助学金&topK=5"
 
 # 关键词提取
-curl -X POST http://127.0.0.1:8080/api/keyword/extract -H "Content-Type: application/json" -d "{\"text\":\"本学期期末考试安排已发布，请各学院及时通知学生查看考场信息。\"}"
+curl -X POST http://127.0.0.1:8080/api/关键词/提取 -H "Content-Type: application/json" -d "{\"text\":\"本学期期末考试安排已发布，请各学院及时通知学生查看考场信息。\"}"
 
 # 分类：先训练，再预测
-curl -X POST http://127.0.0.1:8080/api/classify/train
-curl -X POST http://127.0.0.1:8080/api/classify/predict -H "Content-Type: application/json" -d "{\"text\":\"关于开展校园招聘会的通知\"}"
+curl -X POST http://127.0.0.1:8080/api/分类/训练
+curl -X POST http://127.0.0.1:8080/api/分类/预测 -H "Content-Type: application/json" -d "{\"text\":\"关于开展校园招聘会的通知\"}"
 
 # 情感分析
-curl -X POST http://127.0.0.1:8080/api/sentiment/analyze -H "Content-Type: application/json" -d "{\"text\":\"食堂新窗口的饭菜很好吃，价格也便宜。\"}"
+curl -X POST http://127.0.0.1:8080/api/情感/分析 -H "Content-Type: application/json" -d "{\"text\":\"食堂新窗口的饭菜很好吃，价格也便宜。\"}"
 
 # 聚类、摘要、RAG
-curl -X POST http://127.0.0.1:8080/api/cluster/run -H "Content-Type: application/json" -d "{\"k\":5,\"topN\":10}"
-curl -X POST http://127.0.0.1:8080/api/summary/extract -H "Content-Type: application/json" -d "{\"text\":\"<一段长文本>\"}"
-curl -X POST http://127.0.0.1:8080/api/rag/ask -H "Content-Type: application/json" -d "{\"question\":\"助学金什么时候发放？\"}"
+curl -X POST http://127.0.0.1:8080/api/聚类/运行 -H "Content-Type: application/json" -d "{\"k\":5,\"topN\":10}"
+curl -X POST http://127.0.0.1:8080/api/摘要/提取 -H "Content-Type: application/json" -d "{\"text\":\"<一段长文本>\"}"
+curl -X POST http://127.0.0.1:8080/api/问答/提问 -H "Content-Type: application/json" -d "{\"question\":\"助学金什么时候发放？\"}"
 ```
 
-> 注意：`/api/classify/evaluate` 会覆盖全局模型，评估完需重新 `train`。
+> 注意：`/api/分类/评估` 会覆盖全局模型，评估完需重新 `train`。
 
 ### 4. 页面走查清单
 
@@ -274,7 +274,7 @@ curl -X POST http://127.0.0.1:8080/api/rag/ask -H "Content-Type: application/jso
 
 **4. 改了前端不生效** — `web/` 是外置目录，`cache.period: 0`，普通刷新即可，必要时 Ctrl+F5。
 
-**5. 语料数与索引数不一致** — 调 `POST /api/retrieval/rebuild` 重建索引。
+**5. 语料数与索引数不一致** — 调 `POST /api/检索/重建` 重建索引。
 
 **6. 中文路径下 mysql 报错** — 把 sql 复制到英文路径再 `source`。
 

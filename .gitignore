@@ -25,3 +25,6 @@ application-local.yml
 
 # 备份文件
 *.bak
+
+# Word 临时锁文件
+~$*.docx
