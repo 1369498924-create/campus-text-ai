@@ -11,7 +11,7 @@ spring:
   web:
     resources:
       # 外置 web 目录优先，改页面刷新即生效；打包部署时自动回退到 jar 内 static
-      static-locations: file:./web/,classpath:/static/
+      static-locations: file:./前端代码/,classpath:/static/
       cache:
         period: 0
   datasource:
