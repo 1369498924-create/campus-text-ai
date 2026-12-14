@@ -8,12 +8,14 @@
 <meta http-equiv="Expires" content="0">
 <title>知析 CampusText AI · 校园多源文本智能分析平台</title>
 <link rel="stylesheet" href="/css/style.css?v=20261214a">
+<link rel="stylesheet" href="/css/主题.css?v=20261214a">
 </head>
 <body>
 
 <aside class="sidebar">
   <div class="brand">
-    <h1>知析 CampusText</h1>
+    <h1>知析</h1>
+    <em class="brand-en">CampusText</em>
     <span>CAMPUS TEXT INTELLIGENCE</span>
   </div>
   <nav class="nav" id="nav">
@@ -32,9 +34,26 @@
     <a data-page="create"><span class="ico">✎</span>内容创作</a>
     <a data-page="history"><span class="ico">▣</span>分析历史</a>
   </nav>
+  <div class="侧栏尾">
+    <div class="侧栏尾-名">知析 · 校园文本智能分析</div>
+    <div class="侧栏尾-注">2026—2027 学年第 1 学期</div>
+    <div class="侧栏尾-注">全本地推理 · 断网可运行</div>
+  </div>
 </aside>
 
 <main>
+
+<div class="顶栏">
+  <div class="顶栏-左">
+    <span class="顶栏-校">重庆财经学院</span>
+    <span class="顶栏-分">/</span>
+    <span class="顶栏-题">自然语言处理 · 课程设计</span>
+  </div>
+  <div class="顶栏-右">
+    <span class="状态粒"><i></i>本地模型在线</span>
+    <span class="顶栏-日" id="顶栏日期">--</span>
+  </div>
+</div>
 
   <!-- ================= 总览 ================= -->
   <section class="page on" id="page-overview">
@@ -135,7 +154,7 @@
     <div class="card mt">
       <table>
         <thead>
-        <tr><th style="width:60px;">ID</th><th>标题</th><th style="width:110px;">分类</th><th style="width:100px;">来源</th><th>分词预览</th><th style="width:130px;">操作</th></tr>
+        <tr><th style="width:60px;">编号</th><th>标题</th><th style="width:110px;">分类</th><th style="width:100px;">来源</th><th>分词预览</th><th style="width:130px;">操作</th></tr>
         </thead>
         <tbody id="tbCorpus">
         <tr><td colspan="6" class="mini" style="padding:24px;text-align:center;">加载中…</td></tr>
@@ -571,32 +590,32 @@
     <div class="grid grid-2 mt">
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:8px;">最近关键词提取</h3>
-        <table><thead><tr><th style="width:60px;">ID</th><th>算法</th><th style="width:70px;">数量</th><th style="width:80px;">耗时</th><th style="width:150px;">时间</th></tr></thead>
+        <table><thead><tr><th style="width:60px;">编号</th><th>算法</th><th style="width:70px;">数量</th><th style="width:80px;">耗时</th><th style="width:150px;">时间</th></tr></thead>
           <tbody id="hisKeyword"><tr><td colspan="5" class="mini">暂无</td></tr></tbody></table>
       </div>
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:8px;">最近文本分类</h3>
-        <table><thead><tr><th style="width:60px;">ID</th><th>预测类别</th><th style="width:90px;">置信度</th><th style="width:150px;">时间</th></tr></thead>
+        <table><thead><tr><th style="width:60px;">编号</th><th>预测类别</th><th style="width:90px;">置信度</th><th style="width:150px;">时间</th></tr></thead>
           <tbody id="hisClassify"><tr><td colspan="4" class="mini">暂无</td></tr></tbody></table>
       </div>
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:8px;">最近情感分析</h3>
-        <table><thead><tr><th style="width:60px;">ID</th><th style="width:90px;">极性</th><th style="width:90px;">得分</th><th style="width:150px;">时间</th></tr></thead>
+        <table><thead><tr><th style="width:60px;">编号</th><th style="width:90px;">极性</th><th style="width:90px;">得分</th><th style="width:150px;">时间</th></tr></thead>
           <tbody id="hisSentiment"><tr><td colspan="4" class="mini">暂无</td></tr></tbody></table>
       </div>
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:8px;">最近检索</h3>
-        <table><thead><tr><th style="width:60px;">ID</th><th>检索词</th><th style="width:80px;">命中</th><th style="width:80px;">耗时</th></tr></thead>
+        <table><thead><tr><th style="width:60px;">编号</th><th>检索词</th><th style="width:80px;">命中</th><th style="width:80px;">耗时</th></tr></thead>
           <tbody id="hisRetrieval"><tr><td colspan="4" class="mini">暂无</td></tr></tbody></table>
       </div>
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:8px;">最近问答</h3>
-        <table><thead><tr><th style="width:60px;">ID</th><th>问题</th><th style="width:150px;">时间</th></tr></thead>
+        <table><thead><tr><th style="width:60px;">编号</th><th>问题</th><th style="width:150px;">时间</th></tr></thead>
           <tbody id="hisQa"><tr><td colspan="3" class="mini">暂无</td></tr></tbody></table>
       </div>
       <div class="card">
         <h3 style="font-size:14px;margin-bottom:8px;">最近分析报告</h3>
-        <table><thead><tr><th style="width:60px;">ID</th><th>主题</th><th style="width:150px;">时间</th></tr></thead>
+        <table><thead><tr><th style="width:60px;">编号</th><th>主题</th><th style="width:150px;">时间</th></tr></thead>
           <tbody id="hisReport"><tr><td colspan="3" class="mini">暂无</td></tr></tbody></table>
       </div>
     </div>
@@ -652,5 +671,14 @@
 </div>
 
 <script src="/js/app.js?v=20261214b"></script>
+<script>
+  (function () {
+    var d = new Date(), 星期 = "日一二三四五六"[d.getDay()];
+    var 节点 = document.getElementById("顶栏日期");
+    if (节点) {
+      节点.textContent = d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 · 周" + 星期;
+    }
+  })();
+</script>
 </body>
 </html>

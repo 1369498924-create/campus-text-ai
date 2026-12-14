@@ -1,0 +1,582 @@
+/* ============================================================
+   知析 · 主题外观层（在 style.css 之后加载，只做视觉改造，不动 JS 与 DOM 逻辑）
+   设计基调：墨绿 + 暖米 + 金线，衬线字标，学术报告气质
+   ============================================================ */
+
+:root {
+  --墨: #0a2a24;
+  --墨深: #061b17;
+  --玉: #0f766e;
+  --玉亮: #17a392;
+  --砂: #f8f5ed;
+  --砂深: #efe9db;
+  --纸: #ffffff;
+  --线: #e7e0cf;
+  --金: #b8862f;
+  --正文: #16241f;
+  --次要: #6b7a73;
+  /* 把底层的品牌色统一接到墨玉上，避免残留紫色 */
+  --brand: #0f766e;
+  --brand-2: #0b5f57;
+  --ink: #16241f;
+  --ink-2: #6b7a73;
+  --line: #e7e0cf;
+  --bg: #f8f5ed;
+  --panel: #ffffff;
+  --radius: 18px;
+  --shadow: 0 1px 2px rgba(22, 36, 31, .05), 0 14px 34px -18px rgba(22, 36, 31, .28);
+}
+
+/* ---------- 全局底色：纸感 + 两处柔光 + 极淡网格 ---------- */
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--正文);
+  background-color: var(--砂);
+  background-image:
+    radial-gradient(680px 420px at 12% -6%, rgba(23, 163, 146, .13), transparent 70%),
+    radial-gradient(560px 360px at 102% 4%, rgba(184, 134, 47, .12), transparent 72%),
+    repeating-linear-gradient(0deg, rgba(10, 42, 36, .028) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(90deg, rgba(10, 42, 36, .028) 0 1px, transparent 1px 26px);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- 侧边栏：深墨绿 + 菜单序号 + 米色选中胶囊 ---------- */
+.sidebar {
+  width: 236px;
+  background:
+    radial-gradient(320px 220px at 82% -4%, rgba(23, 163, 146, .22), transparent 70%),
+    linear-gradient(168deg, #0c322b 0%, var(--墨) 46%, var(--墨深) 100%);
+  color: #cfe0d9;
+  box-shadow: 1px 0 0 rgba(10, 42, 36, .28), 18px 0 46px -34px rgba(10, 42, 36, .8);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  padding: 24px 22px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  position: relative;
+}
+.brand::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: -1px;
+  width: 42px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--金), rgba(184, 134, 47, 0));
+}
+.brand h1 {
+  font-family: "Songti SC", "STZhongsong", "SimSun", serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: #fdfbf3;
+  line-height: 1.1;
+  text-shadow: 0 2px 18px rgba(23, 163, 146, .25);
+}
+.brand-en {
+  display: block;
+  font-family: "Songti SC", "STZhongsong", "SimSun", serif;
+  font-size: 15px;
+  font-style: normal;
+  letter-spacing: 3.6px;
+  color: rgba(238, 246, 241, .82);
+  margin-top: 4px;
+}
+.brand span {
+  display: block;
+  font-size: 8.5px;
+  letter-spacing: 1.9px;
+  color: rgba(207, 224, 217, .42);
+  margin-top: 9px;
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+}
+
+.nav {
+  flex: 1;
+  padding: 14px 12px 8px;
+  overflow-y: auto;
+  counter-reset: 菜单;
+}
+.nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 3px;
+  border-radius: 10px;
+  color: rgba(214, 231, 224, .78);
+  font-size: 13px;
+  letter-spacing: .3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s, color .18s, transform .18s;
+}
+.nav a::before {
+  counter-increment: 菜单;
+  content: counter(菜单, decimal-leading-zero);
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  font-size: 10px;
+  color: rgba(207, 224, 217, .38);
+  width: 18px;
+  flex-shrink: 0;
+  transition: color .18s;
+}
+.nav a .ico {
+  width: 16px;
+  text-align: center;
+  opacity: .85;
+  font-size: 13px;
+}
+.nav a:hover {
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+  transform: translateX(2px);
+}
+.nav a:hover::before { color: rgba(240, 210, 150, .8); }
+
+.sidebar .nav a.active {
+  background: linear-gradient(180deg, #fdfaf1, #f3ecda);
+  color: #0a2a24;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .55), inset 0 0 0 1px rgba(255, 255, 255, .6);
+  transform: none;
+}
+.sidebar .nav a.active::before { color: var(--金); font-weight: 700; }
+.sidebar .nav a.active .ico { color: var(--玉); opacity: 1; }
+.sidebar .nav a.active::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--玉亮);
+  box-shadow: 0 0 0 3px rgba(23, 163, 146, .16);
+}
+
+/* 侧栏页脚信息块 */
+.侧栏尾 {
+  margin: 8px 12px 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .08);
+  line-height: 1.75;
+}
+.侧栏尾-名 {
+  font-size: 11.5px;
+  color: #f2e7cd;
+  letter-spacing: .4px;
+}
+.侧栏尾-注 {
+  font-size: 10.5px;
+  color: rgba(207, 224, 217, .5);
+  letter-spacing: .3px;
+}
+
+/* ---------- 顶栏 ---------- */
+.顶栏 {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: -22px -26px 20px;
+  padding: 13px 26px;
+  background: rgba(248, 245, 237, .82);
+  backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid var(--线);
+}
+.顶栏-左 { display: flex; align-items: baseline; gap: 10px; }
+.顶栏-校 {
+  font-family: "Songti SC", "STZhongsong", "SimSun", serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--墨);
+}
+.顶栏-分 { color: var(--金); font-size: 12px; }
+.顶栏-题 { font-size: 12px; color: var(--次要); letter-spacing: .6px; }
+.顶栏-右 { display: flex; align-items: center; gap: 12px; }
+.状态粒 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px 5px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--线);
+  font-size: 11.5px;
+  color: #2f4a41;
+  box-shadow: 0 1px 2px rgba(22, 36, 31, .04);
+}
+.状态粒 i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--玉亮);
+  box-shadow: 0 0 0 3px rgba(23, 163, 146, .16);
+  animation: 呼吸 2.6s ease-in-out infinite;
+}
+.顶栏-日 {
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  font-size: 11.5px;
+  color: var(--次要);
+  letter-spacing: .4px;
+}
+@keyframes 呼吸 {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+/* ---------- 主区域 ---------- */
+main {
+  flex: 1;
+  max-width: calc(100% - 236px);
+  padding: 22px 26px 44px;
+}
+
+/* 页面标题：金色短杠 + 大字距 */
+.page-head { padding-left: 16px; margin-bottom: 20px; }
+.page-head::before {
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--金) 0%, var(--玉) 100%);
+  top: 4px;
+  bottom: 5px;
+}
+.page-head h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: var(--墨);
+}
+.page-head p {
+  margin-top: 7px;
+  font-size: 12.5px;
+  color: var(--次要);
+  letter-spacing: .3px;
+}
+
+.page.on { animation: 浮入 .3s cubic-bezier(.2, .7, .3, 1); }
+@keyframes 浮入 {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- 卡片：纸白 + 细框 + 顶部金线 ---------- */
+.card {
+  position: relative;
+  background: var(--纸);
+  border: 1px solid var(--线);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: -1px;
+  width: 42px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--金) 0%, rgba(184, 134, 47, .15) 85%, transparent 100%);
+}
+.card h3 { letter-spacing: .5px; color: var(--墨); }
+
+/* 统计卡：超大等宽数字 */
+.stat { padding: 18px 20px 16px; }
+.stat .label {
+  font-size: 11.5px;
+  letter-spacing: 1.4px;
+  color: var(--次要);
+}
+.stat .value {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 10px;
+  letter-spacing: -0.5px;
+  font-variant-numeric: tabular-nums;
+  background: linear-gradient(96deg, #0a2a24 0%, var(--玉) 62%, var(--玉亮) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.stat .sub {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px dashed var(--砂深);
+  font-size: 11px;
+  color: var(--次要);
+}
+.stat::after {
+  width: 96px;
+  height: 96px;
+  right: -26px;
+  top: -30px;
+  background: radial-gradient(circle, rgba(23, 163, 146, .12), transparent 70%);
+}
+
+/* ---------- 按钮：立体墨玉，按压回弹 ---------- */
+.btn {
+  background: linear-gradient(180deg, #12907f 0%, #0d6f65 55%, #0b6058 100%);
+  border-radius: 11px;
+  padding: 10px 19px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .4px;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    0 2px 0 #07443d,
+    0 10px 20px -12px rgba(13, 111, 101, .9);
+  transition: transform .14s, box-shadow .18s, filter .18s;
+}
+.btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .32),
+    0 3px 0 #07443d,
+    0 14px 24px -12px rgba(13, 111, 101, .85);
+}
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .22), 0 0 0 #07443d;
+}
+.btn.ghost {
+  background: #fff;
+  color: #24483e;
+  border: 1px solid #ded5c2;
+  box-shadow: 0 1px 2px rgba(22, 36, 31, .05);
+}
+.btn.ghost:hover {
+  border-color: var(--玉亮);
+  color: var(--玉);
+  background: #fbfdfa;
+  box-shadow: 0 6px 14px -10px rgba(15, 118, 110, .7);
+}
+
+/* ---------- 输入控件 ---------- */
+input[type=text], textarea, select {
+  background: #fff;
+  border: 1px solid #e3dbc9;
+  border-radius: 11px;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--正文);
+  transition: border-color .16s, box-shadow .16s;
+}
+input[type=text]:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--玉亮);
+  box-shadow: 0 0 0 3px rgba(23, 163, 146, .14);
+}
+textarea { line-height: 1.75; }
+label.f {
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: var(--次要);
+  margin-bottom: 6px;
+}
+
+/* ---------- 表格 ---------- */
+thead th {
+  background: #f7f2e6;
+  color: #59685f;
+  font-size: 11.5px;
+  letter-spacing: .8px;
+  border-bottom: 1px solid var(--线);
+  padding: 10px 10px;
+}
+tbody td {
+  border-bottom: 1px solid #f2ecdd;
+  padding: 11px 10px;
+  color: #263b33;
+}
+tbody tr:hover td { background: #fbf8f0; }
+tbody tr:last-child td { border-bottom: 0; }
+
+/* 分类标签：统一成暖砂底 + 墨绿字，替掉原来的淡紫 */
+.t-cat {
+  background: #f4efe0;
+  color: #58673f;
+  border: 1px solid #e7dfc9;
+  border-radius: 6px;
+  font-size: 11px;
+  padding: 2px 8px;
+  letter-spacing: .3px;
+}
+
+/* ---------- 词条与小标签 ---------- */
+.chip {
+  background: #fff;
+  border: 1px solid #e6dfcd;
+  color: #24483e;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  transition: transform .14s, border-color .16s;
+}
+.chip:hover { transform: translateY(-1px); border-color: var(--玉亮); }
+.chip.alt { background: #f2faf6; border-color: #cfe9df; color: #0f6b58; }
+.chip .pos {
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  color: #9aa89f;
+}
+
+.badge { border-radius: 999px; letter-spacing: .8px; }
+.badge.pos { background: #e7f6ec; color: #146b3e; }
+.badge.neg { background: #fbeae9; color: #9c2b21; }
+.badge.neu { background: #eef1ec; color: #4a5a52; }
+
+/* ---------- 结果区 ---------- */
+.answer-box {
+  background: #fbf8f0;
+  border: 1px solid #efe8d8;
+  border-left: 3px solid var(--玉);
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.95;
+  padding: 15px 17px;
+}
+.result-title {
+  font-size: 24px;
+  letter-spacing: .5px;
+  background: linear-gradient(92deg, var(--墨), var(--玉) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hl-box {
+  background: #fcfaf4;
+  border: 1px dashed #ddd3bd;
+  border-radius: 12px;
+  line-height: 2.25;
+}
+.empty { color: #93a099; }
+.empty .big { color: var(--玉亮); opacity: .28; }
+
+/* ---------- 弹层 ---------- */
+.modal { background: rgba(6, 27, 23, .46); backdrop-filter: blur(3px); }
+.modal-box {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, .5);
+  box-shadow: 0 40px 90px -30px rgba(6, 27, 23, .6);
+}
+.modal-head { border-bottom: 1px solid var(--线); padding: 16px 20px; }
+.modal-head h3 { letter-spacing: .8px; color: var(--墨); }
+
+/* ---------- 内容创作步骤条 ---------- */
+.ct-step {
+  border: 1px solid var(--线);
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow .18s, transform .18s;
+}
+.ct-step b {
+  font-family: ui-monospace, "Cascadia Mono", monospace;
+  background: #f1ede1 !important;
+  color: #8a7a4f !important;
+  border: 1px solid #e2d9c3 !important;
+  box-shadow: none !important;
+}
+.ct-step.on {
+  border-color: var(--玉亮);
+  box-shadow: 0 10px 24px -18px rgba(15, 118, 110, .9);
+}
+.ct-step.on b {
+  background: linear-gradient(160deg, var(--玉亮), var(--玉)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 3px 9px rgba(15, 118, 110, .3) !important;
+}
+.ct-step.on::after {
+  background: linear-gradient(180deg, var(--金), var(--玉)) !important;
+}
+
+/* 创作卡顶部柔光改墨绿 */
+.ct-card::before {
+  background: radial-gradient(120% 100% at 12% 0%, rgba(23, 163, 146, .10), transparent 65%) !important;
+}
+.ct-dot {
+  background: var(--玉亮) !important;
+  box-shadow: 0 0 0 3px rgba(23, 163, 146, .16) !important;
+}
+
+/* 创作主按钮：写死过紫色，这里单独接回墨玉 */
+.btn.btn-ct {
+  background: linear-gradient(180deg, #12907f 0%, #0d6f65 55%, #0b6058 100%) !important;
+  color: #fff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .28),
+    0 2px 0 #07443d,
+    0 10px 20px -12px rgba(13, 111, 101, .9) !important;
+}
+.btn.btn-ct:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.btn.btn-ct:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .22) !important; }
+
+/* 段落内的迷你按钮 */
+.nt-mini-btn.expand {
+  color: var(--玉) !important;
+  border-color: #cfe9df !important;
+  background: #f2faf6 !important;
+}
+.nt-mini-btn:hover { border-color: var(--玉亮) !important; color: var(--玉) !important; }
+
+.ct-title-input:focus { border-color: var(--玉亮); }
+.op-link { color: var(--玉); }
+.op-link:hover { color: var(--玉); border-bottom-color: currentColor; }
+
+/* 送去分析的胶囊按钮 */
+.ct-tool {
+  border-radius: 999px;
+  border: 1px solid #e5ddca;
+  background: #fff;
+  color: #3c5149;
+  transition: all .16s;
+}
+.ct-tool:hover {
+  border-color: var(--玉亮);
+  color: var(--玉);
+  background: #f6fbf8;
+  transform: translateY(-1px);
+}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb {
+  background: #cfc7b2;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #b0a68c; background-clip: content-box; }
+
+/* ---------- 窄屏兜底 ---------- */
+@media (max-width: 1240px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 980px) {
+  .sidebar { width: 78px; }
+  .brand h1 { font-size: 14px; letter-spacing: 0; }
+  .brand span, .nav a::before, .侧栏尾 { display: none; }
+  .nav a { justify-content: center; font-size: 0; gap: 0; }
+  .nav a .ico { font-size: 15px; }
+  main { max-width: calc(100% - 78px); }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .顶栏-题, .顶栏-日 { display: none; }
+}
