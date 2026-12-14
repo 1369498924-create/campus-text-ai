@@ -13,14 +13,14 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * 文本摘要服务：TextRank 抽取式摘要 + 本地大模型生成式摘要
+ * 文本文本摘要服务：TextRank 抽取式摘要 + 本地大模型生成式摘要
  * <p>
  * 抽取式：把句子当节点、句子相似度当边权，用 PageRank 迭代选出"信息最居中"的句子，
  * 优点是不改写原文、可溯源，适合通知公告类文本。
  * 生成式：把原文交给本地 Qwen 模型改写压缩，语言更通顺，但耗时较长。
  */
 @Service
-public class 摘要服务 {
+public class 文本摘要服务 {
 
     private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList(
             "的", "了", "和", "是", "在", "我", "有", "就", "不", "人", "都", "一", "上", "也",
@@ -29,12 +29,12 @@ public class 摘要服务 {
             "请", "如", "则", "即", "又", "再", "还", "更", "最", "进行", "相关", "有关", "如下"
     ));
 
-    private final 分词服务 segmentService;
+    private final 分词工作台服务 segmentService;
     private final 大模型客户端 llmClient;
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
-    public 摘要服务(分词服务 segmentService, 大模型客户端 llmClient,
-                          历史服务 historyService) {
+    public 文本摘要服务(分词工作台服务 segmentService, 大模型客户端 llmClient,
+                          分析历史服务 historyService) {
         this.segmentService = segmentService;
         this.llmClient = llmClient;
         this.historyService = historyService;

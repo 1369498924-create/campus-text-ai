@@ -1,7 +1,7 @@
 package com.campus.textai.业务层;
 
 import com.campus.textai.实体.文档;
-import com.campus.textai.自然语言处理.检索索引.索引服务;
+import com.campus.textai.自然语言处理.检索索引.智能检索索引服务;
 import com.campus.textai.自然语言处理.大模型.大模型客户端;
 import com.campus.textai.数据访问.文档仓库;
 import org.springframework.stereotype.Service;
@@ -14,14 +14,14 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * RAG 检索增强问答服务
+ * RAG 检索增强智能问答服务
  * <p>
  * 流程：BM25 召回 -> 取原文片段 -> 拼装提示词 -> 本地大模型生成
  * 与"直接转发 API"的区别在于：答案是严格基于检索到的校内语料生成的，
  * 检索为空时明确拒答，避免模型自由发挥。
  */
 @Service
-public class 问答服务 {
+public class 智能问答服务 {
 
     private static final String SYSTEM_PROMPT =
             "你是重庆财经学院的校园智能助手「知析」。"
@@ -32,15 +32,15 @@ public class 问答服务 {
     /** 每篇文档送入模型的正文长度上限 */
     private static final int DOC_CHARS = 350;
 
-    private final 索引服务 luceneIndexService;
+    private final 智能检索索引服务 luceneIndexService;
     private final 文档仓库 documentRepository;
     private final 大模型客户端 llmClient;
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
-    public 问答服务(索引服务 luceneIndexService,
+    public 智能问答服务(智能检索索引服务 luceneIndexService,
                       文档仓库 documentRepository,
                       大模型客户端 llmClient,
-                      历史服务 historyService) {
+                      分析历史服务 historyService) {
         this.luceneIndexService = luceneIndexService;
         this.documentRepository = documentRepository;
         this.llmClient = llmClient;

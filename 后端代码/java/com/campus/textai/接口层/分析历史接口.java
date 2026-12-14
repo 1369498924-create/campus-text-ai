@@ -1,7 +1,7 @@
 package com.campus.textai.接口层;
 
 import com.campus.textai.公共.统一响应;
-import com.campus.textai.业务层.历史服务;
+import com.campus.textai.业务层.分析历史服务;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -11,15 +11,15 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 分析历史接口：查看各功能调用记录与落库统计
+ * 分析分析历史接口：查看各功能调用记录与落库统计
  */
 @RestController
 @RequestMapping("/api/历史")
-public class 历史接口 {
+public class 分析历史接口 {
 
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
-    public 历史接口(历史服务 historyService) {
+    public 分析历史接口(分析历史服务 historyService) {
         this.historyService = historyService;
     }
 

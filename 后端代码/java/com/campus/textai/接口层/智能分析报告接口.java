@@ -2,7 +2,7 @@ package com.campus.textai.接口层;
 
 import com.campus.textai.公共.统一响应;
 import com.campus.textai.数据传输.文本请求体;
-import com.campus.textai.业务层.报告服务;
+import com.campus.textai.业务层.智能分析报告服务;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -16,11 +16,11 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/报告")
-public class 报告接口 {
+public class 智能分析报告接口 {
 
-    private final 报告服务 reportService;
+    private final 智能分析报告服务 reportService;
 
-    public 报告接口(报告服务 reportService) {
+    public 智能分析报告接口(智能分析报告服务 reportService) {
         this.reportService = reportService;
     }
 

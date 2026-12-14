@@ -23,9 +23,9 @@ import java.util.regex.Pattern;
 @Service
 public class 实体识别服务 {
 
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
-    public 实体识别服务(历史服务 historyService) {
+    public 实体识别服务(分析历史服务 historyService) {
         this.historyService = historyService;
     }
 

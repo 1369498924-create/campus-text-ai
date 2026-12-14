@@ -3,10 +3,10 @@ package com.campus.textai.接口层;
 import com.campus.textai.公共.统一响应;
 import com.campus.textai.数据传输.导入请求体;
 import com.campus.textai.实体.文档;
-import com.campus.textai.自然语言处理.检索索引.索引服务;
+import com.campus.textai.自然语言处理.检索索引.智能检索索引服务;
 import com.campus.textai.数据访问.文档仓库;
-import com.campus.textai.业务层.分词服务;
-import com.campus.textai.业务层.导入建议服务;
+import com.campus.textai.业务层.分词工作台服务;
+import com.campus.textai.业务层.语料库建议服务;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -27,17 +27,17 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/语料")
-public class 语料接口 {
+public class 语料库管理接口 {
 
     private final 文档仓库 documentRepository;
-    private final 分词服务 segmentService;
-    private final 索引服务 luceneIndexService;
-    private final 导入建议服务 suggestService;
+    private final 分词工作台服务 segmentService;
+    private final 智能检索索引服务 luceneIndexService;
+    private final 语料库建议服务 suggestService;
 
-    public 语料接口(文档仓库 documentRepository,
-                            分词服务 segmentService,
-                            索引服务 luceneIndexService,
-                            导入建议服务 suggestService) {
+    public 语料库管理接口(文档仓库 documentRepository,
+                            分词工作台服务 segmentService,
+                            智能检索索引服务 luceneIndexService,
+                            语料库建议服务 suggestService) {
         this.documentRepository = documentRepository;
         this.segmentService = segmentService;
         this.luceneIndexService = luceneIndexService;

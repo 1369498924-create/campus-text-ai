@@ -2,7 +2,7 @@ package com.campus.textai.接口层;
 
 import com.campus.textai.公共.统一响应;
 import com.campus.textai.数据传输.文本请求体;
-import com.campus.textai.业务层.聚类服务;
+import com.campus.textai.业务层.文本聚类服务;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,15 +11,15 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 /**
- * 文本聚类接口：KMeans
+ * 文本文本聚类接口：KMeans
  */
 @RestController
 @RequestMapping("/api/聚类")
-public class 聚类接口 {
+public class 文本聚类接口 {
 
-    private final 聚类服务 clusterService;
+    private final 文本聚类服务 clusterService;
 
-    public 聚类接口(聚类服务 clusterService) {
+    public 文本聚类接口(文本聚类服务 clusterService) {
         this.clusterService = clusterService;
     }
 

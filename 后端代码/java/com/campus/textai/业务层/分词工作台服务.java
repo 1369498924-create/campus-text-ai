@@ -20,9 +20,9 @@ import java.util.Map;
  * - HanLP：带词性标注，作为对照引擎（需 data 包，异常时降级）
  */
 @Service
-public class 分词服务 {
+public class 分词工作台服务 {
 
-    private static final Logger log = LoggerFactory.getLogger(分词服务.class);
+    private static final Logger log = LoggerFactory.getLogger(分词工作台服务.class);
 
     private final JiebaSegmenter jieba = new JiebaSegmenter();
 

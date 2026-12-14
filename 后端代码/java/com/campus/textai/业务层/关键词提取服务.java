@@ -21,7 +21,7 @@ import java.util.Set;
  * - TextRank：基于词共现图做 PageRank 迭代，衡量词的居中程度
  */
 @Service
-public class 关键词服务 {
+public class 关键词提取服务 {
 
     /** 中文通用停用词 + 校园文本高频无意义词 */
     private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList(
@@ -37,17 +37,17 @@ public class 关键词服务 {
             "需将", "应于", "学生", "各学院", "相关部门", "有关单位"
     ));
 
-    private final 分词服务 segmentService;
+    private final 分词工作台服务 segmentService;
     private final 文档仓库 documentRepository;
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
     /** 全库文档频率（DF）缓存，首次使用时惰性构建 */
     private volatile Map<String, Integer> dfMap;
     private volatile int corpusSize;
     private volatile long builtAt;
 
-    public 关键词服务(分词服务 segmentService, 文档仓库 documentRepository,
-                          历史服务 historyService) {
+    public 关键词提取服务(分词工作台服务 segmentService, 文档仓库 documentRepository,
+                          分析历史服务 historyService) {
         this.segmentService = segmentService;
         this.documentRepository = documentRepository;
         this.historyService = historyService;

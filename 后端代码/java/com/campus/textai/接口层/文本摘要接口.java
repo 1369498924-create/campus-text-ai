@@ -2,7 +2,7 @@ package com.campus.textai.接口层;
 
 import com.campus.textai.公共.统一响应;
 import com.campus.textai.数据传输.文本请求体;
-import com.campus.textai.业务层.摘要服务;
+import com.campus.textai.业务层.文本摘要服务;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,15 +11,15 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 /**
- * 文本摘要接口：抽取式（TextRank）与生成式（本地大模型）
+ * 文本文本摘要接口：抽取式（TextRank）与生成式（本地大模型）
  */
 @RestController
 @RequestMapping("/api/摘要")
-public class 摘要接口 {
+public class 文本摘要接口 {
 
-    private final 摘要服务 summaryService;
+    private final 文本摘要服务 summaryService;
 
-    public 摘要接口(摘要服务 summaryService) {
+    public 文本摘要接口(文本摘要服务 summaryService) {
         this.summaryService = summaryService;
     }
 

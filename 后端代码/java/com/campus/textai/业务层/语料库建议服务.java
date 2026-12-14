@@ -16,7 +16,7 @@ import java.util.regex.Pattern;
  * 三个结果都只是建议值，导入前用户可以任意修改（下拉选择或直接打字）。
  */
 @Service
-public class 导入建议服务 {
+public class 语料库建议服务 {
 
     /** "关于……的通知"这类公文标题结构，能直接截出来当标题用 */
     private static final Pattern NOTICE_TITLE =
@@ -42,10 +42,10 @@ public class 导入建议服务 {
             {"FAQ", "怎么", "如何", "是否", "能否", "可以吗", "请问", "哪里", "多少钱", "什么时候"}
     };
 
-    private final 分类服务 classifyService;
+    private final 文本分类服务 classifyService;
     private final 大模型客户端 llmClient;
 
-    public 导入建议服务(分类服务 classifyService, 大模型客户端 llmClient) {
+    public 语料库建议服务(文本分类服务 classifyService, 大模型客户端 llmClient) {
         this.classifyService = classifyService;
         this.llmClient = llmClient;
     }

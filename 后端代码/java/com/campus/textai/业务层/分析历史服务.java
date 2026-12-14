@@ -18,14 +18,14 @@ import java.util.Map;
  * 记录表既支撑"分析历史"页面，也是报告中数据管理章节的实证。
  */
 @Service
-public class 历史服务 {
+public class 分析历史服务 {
 
-    private static final Logger log = LoggerFactory.getLogger(历史服务.class);
+    private static final Logger log = LoggerFactory.getLogger(分析历史服务.class);
 
     private final JdbcTemplate jdbcTemplate;
     private final ObjectMapper mapper = new ObjectMapper();
 
-    public 历史服务(JdbcTemplate jdbcTemplate) {
+    public 分析历史服务(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 

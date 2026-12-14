@@ -2,7 +2,7 @@ package com.campus.textai.接口层;
 
 import com.campus.textai.公共.统一响应;
 import com.campus.textai.数据传输.文本请求体;
-import com.campus.textai.业务层.分类服务;
+import com.campus.textai.业务层.文本分类服务;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -12,15 +12,15 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.Map;
 
 /**
- * 文本分类接口：朴素贝叶斯
+ * 文本文本分类接口：朴素贝叶斯
  */
 @RestController
 @RequestMapping("/api/分类")
-public class 分类接口 {
+public class 文本分类接口 {
 
-    private final 分类服务 classifyService;
+    private final 文本分类服务 classifyService;
 
-    public 分类接口(分类服务 classifyService) {
+    public 文本分类接口(文本分类服务 classifyService) {
         this.classifyService = classifyService;
     }
 

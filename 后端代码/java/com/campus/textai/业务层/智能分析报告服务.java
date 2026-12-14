@@ -18,7 +18,7 @@ import java.util.Map;
  * 统计部分是确定性代码，生成部分由模型完成，两者拼接成完整报告，避免模型编造数字。
  */
 @Service
-public class 报告服务 {
+public class 智能分析报告服务 {
 
     private static final String SYSTEM_PROMPT =
             "你是校园数据分析师。请基于用户给出的统计数据，写一份结构清晰的校园文本分析简报。"
@@ -31,12 +31,12 @@ public class 报告服务 {
     private final 文档仓库 documentRepository;
     private final 情感分析服务 sentimentService;
     private final 大模型客户端 llmClient;
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
-    public 报告服务(文档仓库 documentRepository,
+    public 智能分析报告服务(文档仓库 documentRepository,
                          情感分析服务 sentimentService,
                          大模型客户端 llmClient,
-                         历史服务 historyService) {
+                         分析历史服务 historyService) {
         this.documentRepository = documentRepository;
         this.sentimentService = sentimentService;
         this.llmClient = llmClient;

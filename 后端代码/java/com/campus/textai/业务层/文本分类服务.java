@@ -15,7 +15,7 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * 文本分类服务：多项式朴素贝叶斯（Multinomial Naive Bayes）
+ * 文本文本分类服务：多项式朴素贝叶斯（Multinomial Naive Bayes）
  * <p>
  * 训练集直接来自库内已标注语料（document.category），无需外部标注数据。
  * 特征为词袋：jieba 分词 + 停用词过滤，取全库高频词构成词表。
@@ -23,7 +23,7 @@ import java.util.Set;
  * 另外提供留出法评估，输出准确率、精确率、召回率、F1 与混淆矩阵。
  */
 @Service
-public class 分类服务 {
+public class 文本分类服务 {
 
     private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList(
             "的", "了", "和", "是", "在", "我", "有", "就", "不", "人", "都", "一", "上", "也", "很",
@@ -40,17 +40,17 @@ public class 分类服务 {
     /** 评估时的固定随机种子，保证结果可复现 */
     private static final long EVAL_SEED = 20261201L;
 
-    private final 分词服务 segmentService;
+    private final 分词工作台服务 segmentService;
     /** softmax 温度：>1 让置信度分布更平缓，避免朴素贝叶斯算出的 100% 不真实 */
     private static final double SOFTMAX_TEMPERATURE = 3.0;
 
     private final 文档仓库 documentRepository;
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
     private volatile Model model;
 
-    public 分类服务(分词服务 segmentService, 文档仓库 documentRepository,
-                           历史服务 historyService) {
+    public 文本分类服务(分词工作台服务 segmentService, 文档仓库 documentRepository,
+                           分析历史服务 historyService) {
         this.segmentService = segmentService;
         this.documentRepository = documentRepository;
         this.historyService = historyService;

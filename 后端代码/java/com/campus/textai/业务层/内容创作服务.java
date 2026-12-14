@@ -52,9 +52,9 @@ public class 内容创作服务 {
                     + "只输出正文，不要标题、不要解释、不要加引号、不要 Markdown 符号。";
 
     private final 大模型客户端 llmClient;
-    private final 分类服务 classifyService;
+    private final 文本分类服务 classifyService;
 
-    public 内容创作服务(大模型客户端 llmClient, 分类服务 classifyService) {
+    public 内容创作服务(大模型客户端 llmClient, 文本分类服务 classifyService) {
         this.llmClient = llmClient;
         this.classifyService = classifyService;
     }

@@ -14,11 +14,11 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/创作")
-public class 创作接口 {
+public class 内容创作接口 {
 
     private final 内容创作服务 noticeService;
 
-    public 创作接口(内容创作服务 noticeService) {
+    public 内容创作接口(内容创作服务 noticeService) {
         this.noticeService = noticeService;
     }
 

@@ -15,13 +15,13 @@ import java.util.Random;
 import java.util.Set;
 
 /**
- * 文本聚类服务：TF-IDF 向量 + KMeans（余弦距离）
+ * 文本文本聚类服务：TF-IDF 向量 + KMeans（余弦距离）
  * <p>
  * 全流程无监督，不需要人工标注。聚类结果可用于发现语料中未被分类标签覆盖的
  * 潜在主题，也可作为"知识库主题发现"的可视化依据。
  */
 @Service
-public class 聚类服务 {
+public class 文本聚类服务 {
 
     private static final Set<String> STOP_WORDS = new HashSet<>(Arrays.asList(
             "的", "了", "和", "是", "在", "我", "有", "就", "不", "人", "都", "一", "上", "也",
@@ -38,11 +38,11 @@ public class 聚类服务 {
     private static final long SEED = 20261201L;
 
     private final 文档仓库 documentRepository;
-    private final 分词服务 segmentService;
-    private final 历史服务 historyService;
+    private final 分词工作台服务 segmentService;
+    private final 分析历史服务 historyService;
 
-    public 聚类服务(文档仓库 documentRepository, 分词服务 segmentService,
-                          历史服务 historyService) {
+    public 文本聚类服务(文档仓库 documentRepository, 分词工作台服务 segmentService,
+                          分析历史服务 historyService) {
         this.documentRepository = documentRepository;
         this.segmentService = segmentService;
         this.historyService = historyService;

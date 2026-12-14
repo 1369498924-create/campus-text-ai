@@ -76,10 +76,10 @@ public class 情感分析服务 {
     /** 极性判定阈值：得分绝对值超过该值才算正/负向 */
     private static final double THRESHOLD = 1.0;
 
-    private final 分词服务 segmentService;
-    private final 历史服务 historyService;
+    private final 分词工作台服务 segmentService;
+    private final 分析历史服务 historyService;
 
-    public 情感分析服务(分词服务 segmentService, 历史服务 historyService) {
+    public 情感分析服务(分词工作台服务 segmentService, 分析历史服务 historyService) {
         this.segmentService = segmentService;
         this.historyService = historyService;
     }

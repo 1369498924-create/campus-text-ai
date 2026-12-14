@@ -2,7 +2,7 @@ package com.campus.textai.接口层;
 
 import com.campus.textai.公共.统一响应;
 import com.campus.textai.数据传输.文本请求体;
-import com.campus.textai.业务层.关键词服务;
+import com.campus.textai.业务层.关键词提取服务;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -17,11 +17,11 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/关键词")
-public class 关键词接口 {
+public class 关键词提取接口 {
 
-    private final 关键词服务 keywordService;
+    private final 关键词提取服务 keywordService;
 
-    public 关键词接口(关键词服务 keywordService) {
+    public 关键词提取接口(关键词提取服务 keywordService) {
         this.keywordService = keywordService;
     }
 

@@ -2,9 +2,9 @@ package com.campus.textai.接口层;
 
 import com.campus.textai.公共.统一响应;
 import com.campus.textai.实体.文档;
-import com.campus.textai.自然语言处理.检索索引.索引服务;
+import com.campus.textai.自然语言处理.检索索引.智能检索索引服务;
 import com.campus.textai.数据访问.文档仓库;
-import com.campus.textai.业务层.历史服务;
+import com.campus.textai.业务层.分析历史服务;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,17 +22,17 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/api/检索")
-public class 检索接口 {
+public class 智能检索接口 {
 
-    private static final Logger log = LoggerFactory.getLogger(检索接口.class);
+    private static final Logger log = LoggerFactory.getLogger(智能检索接口.class);
 
-    private final 索引服务 luceneIndexService;
+    private final 智能检索索引服务 luceneIndexService;
     private final 文档仓库 documentRepository;
-    private final 历史服务 historyService;
+    private final 分析历史服务 historyService;
 
-    public 检索接口(索引服务 luceneIndexService,
+    public 智能检索接口(智能检索索引服务 luceneIndexService,
                                文档仓库 documentRepository,
-                               历史服务 historyService) {
+                               分析历史服务 historyService) {
         this.luceneIndexService = luceneIndexService;
         this.documentRepository = documentRepository;
         this.historyService = historyService;

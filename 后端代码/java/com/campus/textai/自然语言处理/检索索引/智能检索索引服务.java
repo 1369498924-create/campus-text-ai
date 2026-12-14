@@ -37,13 +37,13 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Lucene 索引服务：负责文档写入索引与 BM25 检索
+ * Lucene 智能检索索引服务：负责文档写入索引与 BM25 检索
  * 索引目录由 app.lucene.index-dir 指定
  */
 @Service
-public class 索引服务 {
+public class 智能检索索引服务 {
 
-    private static final Logger log = LoggerFactory.getLogger(索引服务.class);
+    private static final Logger log = LoggerFactory.getLogger(智能检索索引服务.class);
 
     @Value("${app.lucene.index-dir:./data/index}")
     private String indexDir;
