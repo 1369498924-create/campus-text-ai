@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.request
 
-API = "http://127.0.0.1:8080/api/corpus/import"
+API = "http://127.0.0.1:8080/api/语料/导入"
 
 random.seed(20261201)
 

@@ -109,12 +109,14 @@
 
     <build>
         <finalName>校园文本智能分析系统</finalName>
+        <!-- 目录按中文组织：后端代码（java + resources）、前端代码（页面） -->
+        <sourceDirectory>${project.basedir}/后端代码/java</sourceDirectory>
         <resources>
             <resource>
-                <directory>src/main/resources</directory>
+                <directory>后端代码/resources</directory>
             </resource>
             <resource>
-                <directory>web</directory>
+                <directory>前端代码</directory>
                 <targetPath>static</targetPath>
             </resource>
         </resources>

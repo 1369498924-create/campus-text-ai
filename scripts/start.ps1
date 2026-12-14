@@ -1,4 +1,4 @@
-﻿# 知析 · 校园文本智能分析系统 —— 一键启动
+# 知析 · 校园文本智能分析系统 —— 一键启动
 # 由「启动系统.bat」调用；所有路径基于本脚本所在目录自动推导，不依赖外部编码设置。
 $ErrorActionPreference = 'Continue'
 
@@ -85,7 +85,7 @@ Write-Host ''
 Write-Host '等待服务就绪（约 25 秒）...'
 Start-Sleep -Seconds 25
 try {
-    $r = Invoke-RestMethod -Uri 'http://127.0.0.1:8080/api/retrieval/health' -TimeoutSec 10
+    $r = Invoke-RestMethod -Uri 'http://127.0.0.1:8080/api/检索/健康' -TimeoutSec 10
     Write-Host ('      数据库: ' + $r.data.db + '   文档数: ' + $r.data.dbDocuments + '   索引数: ' + $r.data.luceneDocs)
 }
 catch {
