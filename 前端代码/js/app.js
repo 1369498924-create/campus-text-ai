@@ -616,7 +616,8 @@ $("#btnSearch").addEventListener("click", async () => {
   try {
     const r = await api(`/api/检索/搜索?q=${encodeURIComponent(q)}&topK=${topK}`);
     const hits = r.data.hits || [];
-    setMsg(msg, `命中 ${r.data.hitCount} 条 · 耗时 ${r.costMs} ms`);
+    const 命中总数 = r.data.totalHit != null ? r.data.totalHit : r.data.hitCount;
+    setMsg(msg, `共命中 ${命中总数} 条，本次显示前 ${r.data.hitCount} 条 · 耗时 ${r.costMs} ms`);
     if (!hits.length) {
       box.innerHTML = '<div class="empty"><div class="big">∅</div>没有命中结果，换个关键词试试</div>';
       return;

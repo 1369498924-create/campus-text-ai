@@ -126,9 +126,20 @@ public class 智能检索索引服务 {
 
     /** BM25 检索：返回命中列表（含得分与高亮片段） */
     public List<Map<String, Object>> search(String keyword, int topK) throws Exception {
+        return searchWithTotal(keyword, topK).hits();
+    }
+
+    /**
+     * BM25 检索 + 精确命中总数
+     * <p>
+     * 页面上的"命中 N 条"原来只是"我取回了几条"，命中 200 条也只显示 topK，
+     * 看起来像是检索不全。这里用 searcher.count(query) 单独算一遍真实命中数，
+     * 再附上本次实际返回的条数，前端就能说清"共命中 N 条，显示前 K 条"。
+     */
+    public 检索结果 searchWithTotal(String keyword, int topK) throws Exception {
         List<Map<String, Object>> list = new ArrayList<>();
         if (keyword == null || keyword.isBlank()) {
-            return list;
+            return new 检索结果(0, list);
         }
         searcherManager.maybeRefresh();
         IndexSearcher searcher = searcherManager.acquire();
@@ -141,6 +152,8 @@ public class 智能检索索引服务 {
                     new String[]{"title", "segContent"}, analyzer, boosts);
             parser.setDefaultOperator(QueryParser.Operator.OR);
             Query query = parser.parse(QueryParser.escape(keyword));
+
+            int 总数 = searcher.count(query);
             TopDocs topDocs = searcher.search(query, Math.max(1, topK));
 
             for (ScoreDoc sd : topDocs.scoreDocs) {
@@ -154,10 +167,14 @@ public class 智能检索索引服务 {
                 m.put("snippet", snippet(d.get("content"), keyword, 120));
                 list.add(m);
             }
+            return new 检索结果(总数, list);
         } finally {
             searcherManager.release(searcher);
         }
-        return list;
+    }
+
+    /** 检索结果：真实命中总数 + 本次取回的明细 */
+    public record 检索结果(int 总数, List<Map<String, Object>> hits) {
     }
 
     /** 从原文中截取围绕关键词的片段 */

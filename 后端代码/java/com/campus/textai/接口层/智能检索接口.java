@@ -42,12 +42,16 @@ public class 智能检索接口 {
     public 统一响应<Map<String, Object>> 搜索(@RequestParam String q,
                                                    @RequestParam(defaultValue = "5") int topK) {
         long t0 = System.currentTimeMillis();
-        int k = Math.max(1, Math.min(topK, 50));
+        // 上限放到 500：语料一共 500 多条，允许一次把命中全取回来
+        int k = Math.max(1, Math.min(topK, 500));
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("query", q);
         try {
-            List<Map<String, Object>> hits = luceneIndexService.search(q, k);
+            var 结果 = luceneIndexService.searchWithTotal(q, k);
+            List<Map<String, Object>> hits = 结果.hits();
             data.put("hitCount", hits.size());
+            data.put("totalHit", 结果.总数());
+            data.put("topK", k);
             data.put("hits", hits);
             historyService.recordRetrieval(q, k, hits.size(), hits, System.currentTimeMillis() - t0);
         } catch (Exception e) {
