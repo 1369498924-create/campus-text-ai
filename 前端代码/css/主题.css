@@ -555,6 +555,29 @@ tbody tr:last-child td { border-bottom: 0; }
   transform: translateY(-1px);
 }
 
+/* ============================================================
+   语料库表格：固定列宽 + 单行省略
+   原来"分词预览"是自由宽度，会把右侧"操作"列挤出卡片，
+   只露出半截"看全文"，编辑/删除点不到。
+   ============================================================ */
+.corpus-table { table-layout: fixed; }
+.corpus-table td { overflow: hidden; }
+.corpus-table th, .corpus-table td { padding-left: 12px; padding-right: 12px; }
+.corpus-table .doc-title,
+.corpus-table .doc-sub,
+.corpus-table .doc-seg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.corpus-table .doc-title { font-weight: 600; color: var(--正文); }
+.corpus-table .doc-sub { margin-top: 4px; font-size: 12px; color: #93a09a; }
+.corpus-table .doc-seg { font-size: 12px; color: #93a09a; }
+.corpus-table .t-cat { white-space: nowrap; font-size: 12px; }
+.corpus-table .op-cell { white-space: nowrap; }
+.corpus-table .op-cell .op-link { margin-right: 10px; font-size: 12.5px; }
+.corpus-table .op-cell .op-link:last-child { margin-right: 0; }
+
 /* ---------- 滚动条 ---------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb {

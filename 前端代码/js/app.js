@@ -117,11 +117,11 @@ async function loadCorpus(p) {
         const seg = (d.segContent || "").slice(0, 70);
         return `<tr class="row-click" data-id="${esc(d.id)}" title="点击查看全文">
           <td>${esc(d.id)}</td>
-          <td><b>${esc(d.title)}</b><div class="mini" style="margin-top:4px;">${esc((d.content || "").slice(0, 60))}…</div></td>
+          <td><div class="doc-title" title="${esc(d.title)}">${esc(d.title)}</div><div class="doc-sub">${esc((d.content || "").slice(0, 60))}</div></td>
           <td><span class="t-cat">${esc(d.category)}</span></td>
           <td class="mini">${esc(d.source)}</td>
-          <td class="mini">${esc(seg)}…</td>
-          <td class="mini" style="white-space:nowrap;">
+          <td class="doc-seg" title="${esc(d.segContent || "")}">${esc(seg)}…</td>
+          <td class="op-cell mini">
             <span class="op-link" data-act="view">看全文</span>
             <span class="op-link" data-act="edit" style="color:#4f46e5;">编辑</span>
             <span class="op-link" data-act="del" style="color:#dc2626;">删除</span>
