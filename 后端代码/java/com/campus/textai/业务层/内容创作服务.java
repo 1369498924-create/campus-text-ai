@@ -207,30 +207,55 @@ public class 内容创作服务 {
                     + "不能重复、复述已有段落里的句子，也不能把已有内容再讲一遍。\n");
         }
         int srcLen = src.replaceAll("\\s", "").length();
-        int lo;
-        int hi;
+        int 下限;
+        int 上限;
         if (srcLen == 0) {
-            lo = 150;
-            hi = 250;
+            下限 = 150;
+            上限 = 250;
+        } else if (srcLen < 120) {
+            // 短段落：至少多写一半，否则模型只会换几个词，字数原地打转
+            下限 = srcLen + 60;
+            上限 = Math.min(600, Math.max(下限 + 60, (int) Math.round(srcLen * 2.0)));
         } else {
-            lo = Math.max(60, (int) Math.round(srcLen * 1.5));
-            hi = Math.max(lo + 40, (int) Math.round(srcLen * 2.0));
+            下限 = (int) Math.round(srcLen * 1.25);
+            上限 = Math.min(600, Math.max(下限 + 60, (int) Math.round(srcLen * 1.8)));
         }
         user.append("要求：").append(ins).append("\n");
-        user.append("目标篇幅：约 ").append(lo).append("-").append(hi)
-                .append(" 字，不得超过 ").append(hi).append(" 字，写够就收住，不要继续往下铺。");
+        user.append("现在这一段是 ").append(srcLen).append(" 字，扩写后必须写到 ")
+                .append(下限).append("-").append(上限).append(" 字。");
+        if (srcLen > 0) {
+            user.append("扩写规则：原文每一句都要保留，只在句子之间补充背景、细节、具体安排和注意事项；")
+                    .append("禁止删句、禁止把原句压缩重写、禁止只换几个词，字数必须比原文明显变多。");
+        }
 
-        int maxTokens = Math.min(1200, hi * 2 + 120);
+        int maxTokens = Math.min(1200, 上限 * 2 + 120);
         String raw = llmClient.chat(EXPAND_PROMPT, user.toString(), maxTokens, 0.55);
-        String cleaned = cleanParagraph(raw);
-        cleaned = trimLeadingPlaceholder(cleaned);
-        // 模型常常无视字数要求写超，这里按句子边界收到目标篇幅附近，避免一次长到失控
-        cleaned = clampLength(cleaned, (int) Math.round(hi * 1.15));
+        String cleaned = clampLength(trimLeadingPlaceholder(cleanParagraph(raw)),
+                (int) Math.round(上限 * 1.15));
+
+        // 模型偶尔偷懒：长度没长进甚至变短，带更硬的要求再要一次
+        if (srcLen > 0 && 字数(cleaned) <= srcLen + 10) {
+            try {
+                String 追写 = llmClient.chat(EXPAND_PROMPT,
+                        user + "\n上一次只写了 " + 字数(cleaned) + " 字，没有达到要求。"
+                                + "这次必须写到 " + 下限 + " 字以上，保留原文所有句子，只做补充，不要重写。",
+                        maxTokens, 0.6);
+                String 第二稿 = clampLength(trimLeadingPlaceholder(cleanParagraph(追写)),
+                        (int) Math.round(上限 * 1.15));
+                if (字数(第二稿) > 字数(cleaned)) {
+                    cleaned = 第二稿;
+                }
+            } catch (Exception ignored) {
+                // 追写失败就用第一次的结果
+            }
+        }
 
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("text", cleaned);
-        data.put("wordCount", cleaned.replaceAll("\\s", "").length());
-        data.put("originWordCount", src.replaceAll("\\s", "").length());
+        data.put("wordCount", 字数(cleaned));
+        data.put("originWordCount", srcLen);
+        data.put("minWords", 下限);
+        data.put("maxWords", 上限);
         data.put("costMs", System.currentTimeMillis() - t0);
         return data;
     }
@@ -304,8 +329,12 @@ public class 内容创作服务 {
     /**
      * 按句子边界把文字收到 max 字以内；不足或刚好则原样返回，避免半句截断
      */
-    private String clampLength(String text, int max) {
-        if (text == null || text.isEmpty()) {
+    /** 去空白后的字数：全服务统一口径，避免前后端算出来差一个字 */
+    private int 字数(String s) {
+        return s == null ? 0 : s.replaceAll("\\s", "").length();
+    }
+
+    private String clampLength(String text, int max) {        if (text == null || text.isEmpty()) {
             return text;
         }
         String flat = text.replaceAll("\\s", "");

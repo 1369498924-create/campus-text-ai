@@ -1039,3 +1039,8 @@ tbody tr:hover { background: #fafbfd; }
   .modal { padding: 12px; }
   .modal-box { max-height: 90vh; }
 }
+
+/* 语料库操作列：看全文 / 编辑 / 删除 */
+.op-link { cursor: pointer; margin-right: 8px; color: var(--ink-2); border-bottom: 1px dashed transparent; }
+.op-link:hover { color: var(--brand, #4f46e5); border-bottom-color: currentColor; }
+.row-click { cursor: pointer; }

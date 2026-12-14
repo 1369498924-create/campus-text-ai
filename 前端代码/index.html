@@ -135,10 +135,10 @@
     <div class="card mt">
       <table>
         <thead>
-        <tr><th style="width:60px;">ID</th><th>标题</th><th style="width:110px;">分类</th><th style="width:100px;">来源</th><th>分词预览</th></tr>
+        <tr><th style="width:60px;">ID</th><th>标题</th><th style="width:110px;">分类</th><th style="width:100px;">来源</th><th>分词预览</th><th style="width:130px;">操作</th></tr>
         </thead>
         <tbody id="tbCorpus">
-        <tr><td colspan="5" class="mini" style="padding:24px;text-align:center;">加载中…</td></tr>
+        <tr><td colspan="6" class="mini" style="padding:24px;text-align:center;">加载中…</td></tr>
         </tbody>
       </table>
       <div class="mt" style="display:flex;justify-content:space-between;align-items:center;">
@@ -609,7 +609,7 @@
 
 </main>
 
-<!-- 文章详情弹层 -->
+<!-- 文章详情弹层：语料库、智能检索、智能问答共用；可切换编辑、删除 -->
 <div class="modal" id="docModal" style="display:none;">
   <div class="modal-box">
     <div class="modal-head">
@@ -617,12 +617,40 @@
       <button id="docClose" title="关闭">×</button>
     </div>
     <div class="modal-meta mini" id="docMeta"></div>
-    <div class="doc-body" id="docContent"></div>
-    <div class="doc-seg-head mini">分词结果</div>
-    <div class="doc-seg" id="docSeg"></div>
+
+    <div id="docView">
+      <div class="doc-body" id="docContent"></div>
+      <div class="doc-seg-head mini">分词结果</div>
+      <div class="doc-seg" id="docSeg"></div>
+    </div>
+
+    <div id="docEdit" style="display:none;padding:0 20px;">
+      <label class="f">标题</label>
+      <input type="text" id="edTitle">
+      <div class="form-row">
+        <div style="flex:1;min-width:140px;">
+          <label class="f">主题分类</label>
+          <input type="text" id="edCategory">
+        </div>
+        <div style="flex:1;min-width:140px;">
+          <label class="f">来源</label>
+          <input type="text" id="edSource">
+        </div>
+      </div>
+      <label class="f">正文</label>
+      <textarea id="edContent" style="min-height:220px;"></textarea>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;padding:14px 20px 18px;">
+      <button class="btn" id="docEditStart">编辑这条</button>
+      <button class="btn" id="docSave" style="display:none;">保存修改</button>
+      <button class="btn ghost" id="docCancel" style="display:none;">取消</button>
+      <button class="btn ghost" id="docDelete" style="color:#dc2626;border-color:#fecaca;">删除这条</button>
+      <span class="mini" id="docMsg"></span>
+    </div>
   </div>
 </div>
 
-<script src="/js/app.js?v=20261214a"></script>
+<script src="/js/app.js?v=20261214b"></script>
 </body>
 </html>

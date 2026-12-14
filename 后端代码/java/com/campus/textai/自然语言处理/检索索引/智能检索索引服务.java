@@ -114,6 +114,16 @@ public class 智能检索索引服务 {
         searcherManager.maybeRefresh();
     }
 
+    /** 删除一条文档索引：语料被删除时同步调用，避免数据库删了检索里还搜得到 */
+    public void 删除(Long id) throws IOException {
+        if (id == null) {
+            return;
+        }
+        writer.deleteDocuments(new Term("id", String.valueOf(id)));
+        writer.commit();
+        searcherManager.maybeRefresh();
+    }
+
     /** BM25 检索：返回命中列表（含得分与高亮片段） */
     public List<Map<String, Object>> search(String keyword, int topK) throws Exception {
         List<Map<String, Object>> list = new ArrayList<>();

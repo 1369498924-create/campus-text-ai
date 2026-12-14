@@ -103,10 +103,80 @@ public class 语料库管理接口 {
     }
 
     /**
+     * 修改语料：标题 / 正文 / 分类 / 来源
+     * <p>改完重新分词并刷新这一条的索引，保证检索结果和正文一致
+     */
+    @PostMapping("/更新")
+    public 统一响应<文档> 更新语料(@RequestBody Map<String, Object> body) throws Exception {
+        long t0 = System.currentTimeMillis();
+        Long 编号 = 取编号(body);
+        if (编号 == null) {
+            return 统一响应.fail(400, "缺少或非法的语料编号");
+        }
+        long id = 编号;
+        var doc = documentRepository.findById(id).orElse(null);
+        if (doc == null || Boolean.TRUE.equals(doc.getDeleted())) {
+            return 统一响应.fail(404, "文章不存在或已删除");
+        }
+        String title = 取文本(body, "title");
+        String content = 取文本(body, "content");
+        if (title.isBlank()) {
+            return 统一响应.fail(400, "标题不能为空");
+        }
+        if (content.isBlank()) {
+            return 统一响应.fail(400, "正文不能为空");
+        }
+        doc.setTitle(title);
+        doc.setContent(content);
+        String category = 取文本(body, "category");
+        String source = 取文本(body, "source");
+        if (!category.isBlank()) {
+            doc.setCategory(category);
+        }
+        if (!source.isBlank()) {
+            doc.setSource(source);
+        }
+        doc.setSegContent(segmentService.segToString(title + " " + content));
+        doc.setUpdatedAt(LocalDateTime.now());
+        documentRepository.save(doc);
+
+        luceneIndexService.upsert(doc.getId(), doc.getTitle(), doc.getContent(),
+                doc.getSegContent(), doc.getCategory(), doc.getSource());
+
+        return 统一响应.ok(doc, System.currentTimeMillis() - t0);
+    }
+
+    /**
+     * 删除语料：数据库做逻辑删除，索引同步移除
+     * <p>逻辑删除是为了保留分析记录里的引用，检索里则彻底搜不到
+     */
+    @PostMapping("/删除")
+    public 统一响应<Map<String, Object>> 删除语料(@RequestBody Map<String, Object> body) throws Exception {
+        long t0 = System.currentTimeMillis();
+        Long 编号 = 取编号(body);
+        if (编号 == null) {
+            return 统一响应.fail(400, "缺少或非法的语料编号");
+        }
+        var doc = documentRepository.findById(编号).orElse(null);
+        if (doc == null || Boolean.TRUE.equals(doc.getDeleted())) {
+            return 统一响应.fail(404, "文章不存在或已删除");
+        }
+        doc.setDeleted(true);
+        doc.setUpdatedAt(LocalDateTime.now());
+        documentRepository.save(doc);
+        luceneIndexService.删除(doc.getId());
+
+        Map<String, Object> data = new LinkedHashMap<>();
+        data.put("id", doc.getId());
+        data.put("deleted", true);
+        data.put("costMs", System.currentTimeMillis() - t0);
+        return 统一响应.ok(data);
+    }
+
+    /**
      * 导入前智能预填：根据正文推测主题分类、来源类型与标题
      * <p>三项都只是建议值，前端会填进表单，用户可以下拉选择或直接改写
-     */
-    @PostMapping("/智能建议")
+     */    @PostMapping("/智能建议")
     public 统一响应<Map<String, Object>> 智能建议(@RequestBody Map<String, String> body) {
         String text = body == null ? null : body.get("content");
         if (text == null || text.isBlank()) {
@@ -140,5 +210,31 @@ public class 语料库管理接口 {
             return 统一响应.fail(400, "文本不能为空");
         }
         return 统一响应.ok(segmentService.compare(text));
+    }
+
+    /** 从请求体里取 id，兼容数字与字符串两种写法；取不到返回 null */
+    private Long 取编号(Map<String, Object> body) {
+        if (body == null) {
+            return null;
+        }
+        Object v = body.get("id");
+        if (v == null) {
+            return null;
+        }
+        try {
+            long n = Long.parseLong(String.valueOf(v).trim());
+            return n > 0 ? n : null;
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
+    /** 从请求体里取字符串字段，null 视为空串 */
+    private String 取文本(Map<String, Object> body, String key) {
+        if (body == null) {
+            return "";
+        }
+        Object v = body.get(key);
+        return v == null ? "" : String.valueOf(v).trim();
     }
 }

@@ -106,12 +106,12 @@ const PAGE_SIZE = 10;
 async function loadCorpus(p) {
   curPage = Math.max(0, p);
   const tb = $("#tbCorpus");
-  tb.innerHTML = '<tr><td colspan="5" class="mini" style="padding:24px;text-align:center;">加载中…</td></tr>';
+  tb.innerHTML = '<tr><td colspan="6" class="mini" style="padding:24px;text-align:center;">加载中…</td></tr>';
   try {
     const r = await api(`/api/语料/列表?page=${curPage}&size=${PAGE_SIZE}`);
     const items = r.data.items || [];
     if (!items.length) {
-      tb.innerHTML = '<tr><td colspan="5" class="mini" style="padding:24px;text-align:center;">暂无数据，请先导入</td></tr>';
+      tb.innerHTML = '<tr><td colspan="6" class="mini" style="padding:24px;text-align:center;">暂无数据，请先导入</td></tr>';
     } else {
       tb.innerHTML = items.map((d) => {
         const seg = (d.segContent || "").slice(0, 70);
@@ -121,6 +121,11 @@ async function loadCorpus(p) {
           <td><span class="t-cat">${esc(d.category)}</span></td>
           <td class="mini">${esc(d.source)}</td>
           <td class="mini">${esc(seg)}…</td>
+          <td class="mini" style="white-space:nowrap;">
+            <span class="op-link" data-act="view">看全文</span>
+            <span class="op-link" data-act="edit" style="color:#4f46e5;">编辑</span>
+            <span class="op-link" data-act="del" style="color:#dc2626;">删除</span>
+          </td>
         </tr>`;
       }).join("");
     }
@@ -130,7 +135,7 @@ async function loadCorpus(p) {
     $("#btnPrev").disabled = curPage === 0;
     $("#btnNext").disabled = curPage >= maxPage - 1;
   } catch (e) {
-    tb.innerHTML = `<tr><td colspan="5" class="mini" style="padding:24px;text-align:center;color:#ef4444;">加载失败：${esc(e.message)}</td></tr>`;
+    tb.innerHTML = `<tr><td colspan="6" class="mini" style="padding:24px;text-align:center;color:#ef4444;">加载失败：${esc(e.message)}</td></tr>`;
   }
 }
 
@@ -155,11 +160,17 @@ disableWhile("btnRebuildIndex", async () => {
 $("#btnPrev").addEventListener("click", () => loadCorpus(curPage - 1));
 $("#btnNext").addEventListener("click", () => loadCorpus(curPage + 1));
 
-/* ---------- 文章详情弹层：点列表任意一行看全文 ---------- */
+/* ---------- 文章详情弹层：语料库 / 智能检索 / 智能问答 共用，可查看、编辑、删除 ---------- */
 const docModal = $("#docModal");
+let curDoc = null;
+let docEditing = false;
+
 function closeDocModal() {
   docModal.style.display = "none";
+  setDocEditMode(false);
+  setMsg($("#docMsg"), "", "");
 }
+
 $("#docClose").addEventListener("click", closeDocModal);
 docModal.addEventListener("click", (e) => {
   if (e.target === docModal) closeDocModal();
@@ -168,24 +179,113 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && docModal.style.display !== "none") closeDocModal();
 });
 
+/* 切换「查看 / 编辑」两种状态 */
+function setDocEditMode(on) {
+  docEditing = on;
+  $("#docView").style.display = on ? "none" : "";
+  $("#docEdit").style.display = on ? "" : "none";
+  $("#docEditStart").style.display = on ? "none" : "";
+  $("#docSave").style.display = on ? "" : "none";
+  $("#docCancel").style.display = on ? "" : "none";
+}
+
+/* 按 id 打开全文，任何页面都能调用 */
+async function openDocById(id) {
+  const r = await api(`/api/语料/详情?id=${id}`);
+  const d = r.data;
+  curDoc = d;
+  $("#docTitle").textContent = d.title || "（无标题）";
+  $("#docMeta").innerHTML =
+    `<span class="t-cat">${esc(d.category || "未分类")}</span>` +
+    `<span>来源：${esc(d.source || "—")}</span>` +
+    `<span>ID：${esc(d.id)}</span>` +
+    `<span>创建：${esc((d.createdAt || "—").toString().replace("T", " ").slice(0, 16))}</span>` +
+    `<span>正文 ${(d.content || "").length} 字</span>`;
+  $("#docContent").textContent = d.content || "（无正文）";
+  $("#docSeg").textContent = d.segContent || "（无分词结果）";
+  // 编辑框先填好当前值，切到编辑时不用再等
+  $("#edTitle").value = d.title || "";
+  $("#edCategory").value = d.category || "";
+  $("#edSource").value = d.source || "";
+  $("#edContent").value = d.content || "";
+  setDocEditMode(false);
+  setMsg($("#docMsg"), "", "");
+  docModal.style.display = "flex";
+}
+
+/* 语料库列表：点行进详情，点操作列走编辑 / 删除 */
 $("#tbCorpus").addEventListener("click", async (e) => {
   const tr = e.target.closest("tr[data-id]");
   if (!tr) return;
+  const act = e.target.closest("[data-act]")?.dataset.act || "view";
   try {
-    const r = await api(`/api/语料/详情?id=${tr.dataset.id}`);
-    const d = r.data;
-    $("#docTitle").textContent = d.title || "（无标题）";
-    $("#docMeta").innerHTML =
-      `<span class="t-cat">${esc(d.category || "未分类")}</span>` +
-      `<span>来源：${esc(d.source || "—")}</span>` +
-      `<span>ID：${esc(d.id)}</span>` +
-      `<span>创建：${esc((d.createdAt || "—").toString().replace("T", " ").slice(0, 16))}</span>` +
-      `<span>正文 ${(d.content || "").length} 字</span>`;
-    $("#docContent").textContent = d.content || "（无正文）";
-    $("#docSeg").textContent = d.segContent || "（无分词结果）";
-    docModal.style.display = "flex";
+    await openDocById(tr.dataset.id);
+    if (act === "edit") setDocEditMode(true);
+    if (act === "del") $("#docDelete").click();
   } catch (err) {
     setMsg($("#ipMsg"), "打开详情失败：" + err.message, "#ef4444");
+  }
+});
+
+$("#docEditStart").addEventListener("click", () => {
+  if (!curDoc) return;
+  setDocEditMode(true);
+  setMsg($("#docMsg"), "改完点「保存修改」，保存后这条会重新分词并刷新索引", "#f59e0b");
+});
+
+$("#docCancel").addEventListener("click", () => {
+  if (!curDoc) return;
+  $("#edTitle").value = curDoc.title || "";
+  $("#edCategory").value = curDoc.category || "";
+  $("#edSource").value = curDoc.source || "";
+  $("#edContent").value = curDoc.content || "";
+  setDocEditMode(false);
+  setMsg($("#docMsg"), "", "");
+});
+
+$("#docSave").addEventListener("click", async () => {
+  if (!curDoc) return;
+  const title = $("#edTitle").value.trim();
+  const content = $("#edContent").value.trim();
+  const msg = $("#docMsg");
+  if (!title) { setMsg(msg, "标题不能为空", "#ef4444"); return; }
+  if (!content) { setMsg(msg, "正文不能为空", "#ef4444"); return; }
+  $("#docSave").disabled = true;
+  setMsg(msg, "保存中：重新分词 + 更新索引…", "#f59e0b");
+  try {
+    const r = await postJson("/api/语料/更新", {
+      id: curDoc.id,
+      title,
+      content,
+      category: $("#edCategory").value.trim(),
+      source: $("#edSource").value.trim(),
+    });
+    await openDocById(r.data.id);
+    setMsg($("#docMsg"), "已保存", "#10b981");
+    loadCorpus(curPage);
+  } catch (e) {
+    setMsg(msg, "保存失败：" + e.message, "#ef4444");
+  } finally {
+    $("#docSave").disabled = false;
+  }
+});
+
+$("#docDelete").addEventListener("click", async () => {
+  const doc = curDoc;
+  if (!doc) return;
+  const msg = $("#docMsg");
+  if (!confirm(`确定删除《${doc.title}》？删除后检索里也不会再出现。`)) return;
+  $("#docDelete").disabled = true;
+  setMsg(msg, "删除中…", "#f59e0b");
+  try {
+    await postJson("/api/语料/删除", { id: doc.id });
+    closeDocModal();
+    setMsg($("#ipMsg"), "已删除：数据库标记删除，索引同步移除", "#10b981");
+    loadCorpus(curPage);
+  } catch (e) {
+    setMsg(msg, "删除失败：" + e.message, "#ef4444");
+  } finally {
+    $("#docDelete").disabled = false;
   }
 });
 
@@ -522,18 +622,29 @@ $("#btnSearch").addEventListener("click", async () => {
       return;
     }
     box.innerHTML = hits.map((h) => `
-      <div class="hit">
+      <div class="hit row-click" data-doc-id="${esc(h.docId)}" title="点击查看全文">
         <div class="t">${esc(h.title)}</div>
         <div class="s">${esc(h.snippet)}</div>
         <div class="meta">
           <span class="score">${esc(h.score)}</span>
           <span class="t-cat">${esc(h.category)}</span>
-          <span class="mini">${esc(h.source)} · docId ${esc(h.docId)}</span>
+          <span class="mini">${esc(h.source)} · docId ${esc(h.docId)} · 点击看全文</span>
         </div>
       </div>`).join("");
   } catch (e) {
     setMsg(msg, "检索失败：" + e.message, "#ef4444");
     box.innerHTML = "";
+  }
+});
+
+/* 检索命中项：点一下弹出全文（与语料库详情同一弹层） */
+$("#qResult").addEventListener("click", async (e) => {
+  const hit = e.target.closest("[data-doc-id]");
+  if (!hit) return;
+  try {
+    await openDocById(hit.dataset.docId);
+  } catch (err) {
+    setMsg($("#qMsg"), "打开全文失败：" + err.message, "#ef4444");
   }
 });
 
@@ -590,13 +701,24 @@ disableWhile("btnQa", async () => {
     const d = r.data;
     $("#qaAnswer").textContent = d.answer;
     $("#qaSources").innerHTML = (d.sources || []).map((s) => `
-      <div class="hit">
+      <div class="hit row-click" data-doc-id="${esc(s.docId)}" title="点击查看引用原文">
         <div class="t">${esc(s.title)}</div>
-        <div class="meta"><span class="score">BM25 ${esc(s.score)}</span><span class="mini">docId ${esc(s.docId)}</span></div>
+        <div class="meta"><span class="score">BM25 ${esc(s.score)}</span><span class="mini">docId ${esc(s.docId)} · 点击看原文</span></div>
       </div>`).join("") || '<p class="mini">无引用来源</p>';
     setMsg(msg, `检索 ${d.retrieved} 条 · 检索 ${d.retrieveMs} ms · 生成 ${d.generateMs} ms`, "#10b981");
   } catch (e) {
     setMsg(msg, "问答失败：" + e.message, "#ef4444");
+  }
+});
+
+/* 问答引用来源：点一下打开原始文章 */
+$("#qaSources").addEventListener("click", async (e) => {
+  const hit = e.target.closest("[data-doc-id]");
+  if (!hit) return;
+  try {
+    await openDocById(hit.dataset.docId);
+  } catch (err) {
+    setMsg($("#qaMsg"), "打开原文失败：" + err.message, "#ef4444");
   }
 });
 
