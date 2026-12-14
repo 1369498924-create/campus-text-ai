@@ -167,12 +167,19 @@ public class 文本聚类服务 {
 
             Map<String, Integer> catCount = new LinkedHashMap<>();
             List<String> samples = new ArrayList<>();
+            List<Map<String, Object>> memberList = new ArrayList<>();
             for (int idx : members) {
                 文档 d = docs.get(idx);
                 catCount.merge(d.getCategory() == null ? "未分类" : d.getCategory(), 1, Integer::sum);
                 if (samples.size() < 3) {
                     samples.add(d.getTitle() == null ? "（无标题）" : d.getTitle());
                 }
+                // 簇内每一条都带上编号和标题，前端点开就能看全文
+                Map<String, Object> m = new LinkedHashMap<>();
+                m.put("docId", d.getId());
+                m.put("title", d.getTitle() == null ? "（无标题）" : d.getTitle());
+                m.put("category", d.getCategory() == null ? "未分类" : d.getCategory());
+                memberList.add(m);
             }
 
             Map<String, Object> row = new LinkedHashMap<>();
@@ -181,6 +188,7 @@ public class 文本聚类服务 {
             row.put("topWords", topWordList);
             row.put("categories", catCount);
             row.put("samples", samples);
+            row.put("members", memberList);
             clusters.add(row);
         }
         clusters.sort((a, b) -> Integer.compare((int) b.get("size"), (int) a.get("size")));

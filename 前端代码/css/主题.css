@@ -579,6 +579,46 @@ tbody tr:last-child td { border-bottom: 0; }
 .corpus-table .op-cell .op-link { margin-right: 10px; font-size: 12.5px; }
 .corpus-table .op-cell .op-link:last-child { margin-right: 0; }
 
+/* ---------- 聚类结果：簇内文档清单，可点开全文 ---------- */
+.cluster-docs {
+  margin-top: 8px;
+  max-height: 208px;
+  overflow: auto;
+  border-top: 1px dashed var(--线);
+}
+.cluster-doc {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  padding: 7px 8px;
+  border-bottom: 1px solid #f4efe2;
+  cursor: pointer;
+  font-size: 12.5px;
+  transition: background .14s;
+}
+.cluster-doc:hover { background: #f4faf7; }
+.cluster-doc:hover .cd-t { color: var(--玉); }
+.cluster-doc .cd-id {
+  flex: none;
+  width: 36px;
+  text-align: right;
+  color: #a9b4ae;
+  font-size: 11.5px;
+}
+.cluster-doc .cd-t {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--正文);
+}
+.cluster-doc .cd-c {
+  flex: none;
+  color: #8f9d96;
+  font-size: 11.5px;
+}
+
 /* ---------- 滚动条 ---------- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb {

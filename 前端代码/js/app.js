@@ -593,17 +593,36 @@ disableWhile("btnCluster", async () => {
     $("#clusBox").innerHTML = d.clusters.map((c) => {
       const cats = Object.keys(c.categories || {}).slice(0, 2)
         .map((k) => `${k} ${c.categories[k]}条`).join("，");
+      const docs = c.members || [];
+      const rows = docs.map((m) => `
+        <div class="cluster-doc" data-doc-id="${esc(m.docId)}" title="点击查看全文">
+          <span class="cd-id">${esc(m.docId)}</span>
+          <span class="cd-t">${esc(m.title)}</span>
+          <span class="cd-c">${esc(m.category || "")}</span>
+        </div>`).join("");
       return `<div class="card cluster-card">
         <h4>簇 ${c.clusterId} · ${c.size} 条文档</h4>
         <div class="chips">${(c.topWords || []).map((w) => `<span class="chip">${esc(w.word)}</span>`).join("")}</div>
         <p class="mini mt">主要标签：${esc(cats || "无")}</p>
-        <p class="mini" style="margin-top:6px;">示例：${esc((c.samples || []).join(" / "))}</p>
+        <p class="mini" style="margin-top:6px;">簇内文档（点一条看全文）</p>
+        <div class="cluster-docs">${rows || '<p class="mini">（空簇）</p>'}</div>
       </div>`;
     }).join("");
 
     setMsg(msg, `完成：${d.docTotal} 条文档 / 词表 ${d.vocabSize} / 迭代 ${d.iterations} 次 / 耗时 ${d.costMs} ms`, "#10b981");
   } catch (e) {
     setMsg(msg, "聚类失败：" + e.message, "#ef4444");
+  }
+});
+
+/* 聚类结果里点任意一条文档，直接打开全文 */
+$("#clusBox").addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-doc-id]");
+  if (!el) return;
+  try {
+    await openDocById(el.dataset.docId);
+  } catch (err) {
+    setMsg($("#clusMsg"), "打开失败：" + err.message, "#ef4444");
   }
 });
 
